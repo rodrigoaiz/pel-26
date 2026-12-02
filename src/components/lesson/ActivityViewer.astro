@@ -15,7 +15,7 @@
 
 <script>
   const viewer = document.querySelector<HTMLElement>('[data-activity-viewer]');
-  const viewerFrame = document.querySelector<HTMLIFrameElement>('[data-activity-viewer-frame]');
+  let viewerFrame = document.querySelector<HTMLIFrameElement>('[data-activity-viewer-frame]');
   const viewerTitle = document.querySelector<HTMLElement>('[data-activity-viewer-title]');
   const viewerClose = document.querySelector<HTMLButtonElement>('[data-activity-close]');
   const activityLoading = document.querySelector<HTMLElement>('[data-activity-loading]');
@@ -59,14 +59,25 @@
     activityTrigger?.focus();
   };
 
+  // Longitud del historial justo después de abrir el visor. Cada página que el
+  // estudiante recorre dentro de la actividad (iframe) agrega una entrada más.
+  let historyLengthAtOpen = 0;
+
   const closeActivity = () => {
-    // El estado adicional hace que Atrás cierre este visor, en vez de sacar al
-    // estudiante de la lección. `popstate` termina el cierre visual.
-    if (history.state?.[activityHistoryKey]) {
-      history.back();
-      return;
-    }
+    if (!viewer || viewer.hidden) return;
+
+    // Cerramos de inmediato: "Regresar" no debe depender de cuántas páginas se
+    // recorrieron dentro de la actividad.
+    const extraEntries = Math.max(0, history.length - historyLengthAtOpen);
+    const ownsHistoryEntry = Boolean(history.state?.[activityHistoryKey]) || extraEntries > 0;
     closeActivityView();
+
+    // Saltamos de una vez la entrada del visor y todas las del iframe, para que
+    // el siguiente Atrás del navegador lleve a la pantalla anterior real.
+    if (ownsHistoryEntry && historyLengthAtOpen > 0) {
+      history.go(-(extraEntries + 1));
+    }
+    historyLengthAtOpen = 0;
   };
 
   const openActivity = (source: string, title: string, pushHistory = true) => {
@@ -84,6 +95,10 @@
         ...history.state,
         [activityHistoryKey]: { source, title },
       }, '');
+      historyLengthAtOpen = history.length;
+    } else if (!pushHistory) {
+      // Reabierto con Adelante: la entrada del visor es la actual.
+      historyLengthAtOpen = history.length;
     }
 
     requestAnimationFrame(() => replaceFrameSource(source));
@@ -109,7 +124,19 @@
     }
   }, captureListenerOptions);
 
-  viewerFrame?.addEventListener('load', () => activityLoading?.setAttribute('hidden', ''), listenerOptions);
+  const hideLoading = () => activityLoading?.setAttribute('hidden', '');
+  viewerFrame?.addEventListener('load', hideLoading, listenerOptions);
+
+  // Sustituye el iframe por uno nuevo y vacío. Así la actividad cerrada no se
+  // queda cargando (ni sonando) en segundo plano tras volver en el historial.
+  const resetFrame = () => {
+    if (!viewerFrame) return;
+    const freshFrame = viewerFrame.cloneNode(false) as HTMLIFrameElement;
+    freshFrame.removeAttribute('src');
+    freshFrame.addEventListener('load', hideLoading, listenerOptions);
+    viewerFrame.replaceWith(freshFrame);
+    viewerFrame = freshFrame;
+  };
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && viewer && !viewer.hidden) {
       event.stopImmediatePropagation();
@@ -128,6 +155,11 @@
 
     if (activity && typeof activity.source === 'string' && typeof activity.title === 'string') {
       openActivity(activity.source, activity.title, false);
+      return;
     }
+
+    // Al saltar hacia atrás el navegador puede recargar en el iframe oculto una
+    // página anterior de la actividad (con audio, por ejemplo). La descartamos.
+    resetFrame();
   }, listenerOptions);
 </script>

@@ -1,0 +1,96 @@
+---
+course: frances-3
+title: "Parler de l'avenir | Hablar del porvenir"
+subtitle: Comprendo textos orales y escritos que expresan planes personales y académicos.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-2
+  title: "Je comprends des textes qui expriment des projets personnels et académiques - Comprendo textos orales y escritos que expresan planes a corto o largo plazo"
+  order: 2
+screenOrder: 1
+status: current
+kind: dialogue
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import LessonVideo from '@/components/lesson/LessonVideo.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import MultipleChoice from '@/components/exercise/MultipleChoice.astro';
+import AudioClip from '@/components/lesson/AudioClip.astro';
+
+<LessonSection phase="Vocabulaire" title="Situar tus planes en el tiempo" intro="Para indicar si tus proyectos son a corto, mediano o largo plazo no basta con usar bien el futur proche y el futur simple: también necesitas vocabulario para situar las acciones en el tiempo.">
+
+<InfoTable caption="Parler du futur" headers={['À court et moyen terme', 'À long terme']} rows={[
+  ['Demain', "D'ici 5 ans / D'ici 10 ans"],
+  ['Ce soir', 'Dans 15 ans'],
+  ['Le week-end', 'En 2030'],
+  ['Le lundi prochain, le mardi prochain…', "Dans l'année 2030"],
+  ['La semaine prochaine', 'Un jour'],
+  ["L'année prochaine", 'Quand je serai grand·e'],
+]} />
+
+</LessonSection>
+
+<FillBlanks
+  title="Les projets de Mireille | Los proyectos de Mireille"
+  instruction="Utilise les mots proposés pour compléter les projets de Mireille."
+  instructionEs="Utiliza las palabras propuestas para completar los proyectos de Mireille."
+  mode="choose"
+  paragraph
+  text={`Je m'appelle Mireille. J'ai 16 ans, mais *le week-end* je vais avoir 17 ans. *L'année prochaine*, je vais avoir 18 ans et je vais commencer mes études universitaires. *D'ici 6 ans*, je finirai ma licence. *Quand je serai grande*, je serai médecin. Peut-être, *dans 15 ans* je pourrai acheter une maison, et peut-être *un jour* j'aurai des enfants, je n'en suis pas sûre…`}
+/>
+
+<LessonSection phase="Vocabulaire" title="Les professions | Las profesiones" intro="Cuando hables del futuro, es importante que menciones la profesión a la que te dedicarás o que te interesa. Observa cómo cambia la profesión si hablamos de una mujer o de un hombre.">
+
+<InfoTable caption="Les professions (masculin et féminin)" headers={['Terminaison', 'Masculin', 'Féminin']} rows={[
+  ['-eur → -euse', 'Ingénieur', 'Ingénieuse'],
+  ['', 'Chanteur', 'Chanteuse'],
+  ['', 'Programmeur', 'Programmeuse'],
+  ['-ien → -ienne', 'Informaticien', 'Informaticienne'],
+  ['', 'Musicien', 'Musicienne'],
+  ['', 'Mécanicien', 'Mécanicienne'],
+  ['-teur → -trice', 'Acteur', 'Actrice'],
+  ['', 'Traducteur', 'Traductrice'],
+  ['', 'Agriculteur', 'Agricultrice'],
+  ['-e → -e', 'Comptable', 'Comptable'],
+  ['', 'Artiste', 'Artiste'],
+  ['', 'Pilote', 'Pilote'],
+  ['-t, -er → + e', 'Avocat', 'Avocate'],
+  ['', 'Agent immobilier', 'Agente immobilière'],
+  ['', 'Commerçant', 'Commerçante'],
+]} />
+
+</LessonSection>
+
+<LessonSection phase="Vidéo" title="Parler de l'avenir" intro="Mira el video y responde las preguntas en el minuto que se indica.">
+  <LessonVideo url="https://www.youtube.com/watch?v=c_cKtLXmqos" title="Parler de l'avenir" />
+</LessonSection>
+
+<MultipleChoice
+  title="Qu'est-ce qu'ils veulent devenir ? | ¿Qué quieren ser?"
+  instruction="Regarde la vidéo et réponds aux questions."
+  instructionEs="Mira el video y responde las preguntas."
+  questions={[
+    { time: '0:29', question: "Qu'est-ce qu'elle veut devenir ?", options: ['actrice de théâtre et de télévision', 'médecin et psychologue des enfants', 'psychiatre pour des adolescents'] },
+    { time: '0:37', question: "Qu'est-ce qu'elle veut devenir ?", options: ['architecte', 'programmeuse', 'cuisinière'] },
+    { time: '0:49', question: "Qu'est-ce qu'il veut devenir ?", options: ['Médecin', 'Chercheur', 'Journaliste'] },
+    { time: '1:04', question: "Qu'est-ce qu'il veut devenir ?", options: ['Acteur', 'Écrivain', 'Docteur'] },
+  ]}
+/>
+
+<LessonSection phase="Écoute" title="Les projets d'Antoine | Los proyectos de Antoine" intro="Escucha los proyectos futuros de Antoine antes de completar su monólogo.">
+  <AudioClip src="frances-3/unidad-2/projets-antoine.mp3" label="Audio: les projets d'Antoine" />
+</LessonSection>
+
+<FillBlanks
+  title="Le monologue d'Antoine | El monólogo de Antoine"
+  instruction="Écoute les projets futurs d'Antoine. Complète son monologue avec les mots proposés."
+  instructionEs="Escucha los proyectos futuros de Antoine. Completa su monólogo con las palabras propuestas."
+  mode="choose"
+  paragraph
+  text={`Dans dix ans je *finirai* mes études et je deviendrai *médecin*. Plus tard, je me marierai. Je pense que ma femme sera gentille et intelligente et que nous *aurons* une grande *famille*. Après quelques années, ma famille et moi nous *achèterons* une belle maison où mes *enfants* pourront jouer. Il est probable que nous *voyagerons* beaucoup, surtout à la montagne, qui est mon paysage préféré. Mais tous les étés nous rendrons visite à mes *parents* à leur maison de la plage. Et toi, qu'est-ce que tu *feras* quand tu seras grand ?`}
+/>

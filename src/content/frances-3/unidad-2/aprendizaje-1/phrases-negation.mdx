@@ -1,0 +1,95 @@
+---
+course: frances-3
+title: "Formuler et nier des actions futures | Formular y negar acciones futuras"
+subtitle: Comprendo y expreso acciones futuras mediante oraciones sencillas.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-1
+  title: "Je comprends et j'exprime des actions futures avec des phrases simples - Comprendo y expreso acciones futuras mediante oraciones sencillas"
+  order: 1
+screenOrder: 3
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import Matching from '@/components/exercise/Matching.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Apprends à..." title="Sujet + verbe + complément" intro="Si tienes clara la conjugación de los verbos en futuro, te será sencillo formular oraciones completas. Recuerda que deben tener tres elementos, en este orden.">
+
+<InfoTable headers={['Sujet', 'Verbe', 'Complément']} rows={[['Je', 'vais manger', 'chez Milène'], ['Nous', 'voyagerons', 'en Amérique du Sud']]} />
+
+</LessonSection>
+
+<Matching
+  title="Sujet, verbe ou complément ? | ¿Sujeto, verbo o complemento?"
+  instruction="Mets les mots dans les catégories correctes pour formuler des phrases au futur."
+  instructionEs="Pon cada grupo de palabras en la categoría correcta para formar oraciones en futuro."
+  options={['Sujet', 'Verbe', 'Complément']}
+  answerLabel="Categoría de"
+  items={[
+    { prompt: 'partiront', answer: 'Verbe' },
+    { prompt: 'habiter à la forêt', answer: 'Complément' },
+    { prompt: 'les amis de mes parents', answer: 'Sujet' },
+    { prompt: 'visiterai', answer: 'Verbe' },
+    { prompt: 'je', answer: 'Sujet' },
+    { prompt: 'Alexandre et Jasmine', answer: 'Complément' },
+    { prompt: 'un bon emploi', answer: 'Complément' },
+    { prompt: 'les étudiants de cette université', answer: 'Sujet' },
+    { prompt: 'trouveront', answer: 'Verbe' },
+    { prompt: 'ma famille et moi', answer: 'Sujet' },
+    { prompt: 'les vacances à la plage', answer: 'Complément' },
+    { prompt: 'allons passer', answer: 'Verbe' },
+    { prompt: 'le copain de ma sœur', answer: 'Sujet' },
+    { prompt: 'des études de droit', answer: 'Complément' },
+    { prompt: 'va faire', answer: 'Verbe' },
+  ]}
+/>
+
+<LessonSection phase="Négation" title="Lo que NO harás" intro="Cuando hablamos de lo que haremos también podemos mencionar lo que no haremos. Para negar se usan las palabras ne y pas, antes y después del verbo conjugado.">
+
+<InfoTable headers={['', 'Futur simple', 'Futur proche']} rows={[
+  ['Affirmation', 'Dans 10 ans, je voyagerai beaucoup.', 'Demain, je vais faire les courses.'],
+  ['Négation', 'Dans 10 ans, je *ne* voyagerai *pas*.', 'Demain, je *ne* vais *pas* faire les courses.'],
+]} />
+
+<StudyTip><strong>Attention !</strong> En futur proche, <em>ne</em> y <em>pas</em> rodean el verbo conjugado, que en este caso es el auxiliar <em>aller</em>.</StudyTip>
+
+Con verbos que empiezan con vocal:
+
+<InfoTable headers={['', 'Futur simple', 'Futur proche']} rows={[
+  ['Affirmation', "Dans 20 ans, j'aurai ma propre maison.", 'Le week-end, je vais avoir cours.'],
+  ['Négation', "Dans 20 ans, je *n'*aurai *pas* ma propre maison.", 'Le week-end, je *ne* vais *pas* avoir cours.'],
+]} />
+
+<StudyTip><strong>Attention !</strong> En futur simple, <em>ne</em> se contrae en <em>n’</em> ante un verbo que empieza con vocal.</StudyTip>
+
+Con verbos pronominales:
+
+<InfoTable headers={['', 'Futur simple', 'Futur proche']} rows={[
+  ['Affirmation', 'Dans 5 ans, Élise se réveillera plus tard.', 'Ce soir, Thomas va se coucher tôt.'],
+  ['Négation', 'Dans 5 ans, Élise *ne* se réveillera *pas* plus tard.', 'Ce soir, Thomas *ne* va *pas* se coucher tôt.'],
+]} />
+
+En la negación del futur proche, el pronombre **se** siempre va junto a su verbo en infinitivo.
+
+</LessonSection>
+
+<FillBlanks
+  title="Ne… pas"
+  instruction="Ajoute les mots ne (ou n') et pas dans les places correctes de chaque phrase pour faire des phrases négatives."
+  instructionEs="Agrega ne (o n’) y pas en los lugares correctos de cada oración para hacerla negativa."
+  mode="choose"
+  options={['ne', "n'", 'pas']}
+  text={`Gilbert *ne* va *pas* aller au cinéma ce soir.
+Thérèse *n'* achètera *pas* un appartement à Marseille.
+Sybille et Jean *ne* vont *pas* venir au pique-nique.
+Nous *n'* aurons *pas* cinq chats.
+Tu *ne* vas *pas* étudier tout le week-end.`}
+/>

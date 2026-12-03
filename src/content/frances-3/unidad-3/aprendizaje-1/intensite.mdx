@@ -1,0 +1,115 @@
+---
+course: frances-3
+title: "Les adverbes d'intensité | Los adverbios de intensidad"
+subtitle: Comprendo documentos sobre desafíos globales.
+unit:
+  id: unidad-3
+  title: "Agissons ! - Nuestro porvenir"
+  order: 3
+learning:
+  id: aprendizaje-1
+  title: "Je comprends des documents qui parlent des défis globaux - Comprendo documentos sobre desafíos globales"
+  order: 1
+screenOrder: 3
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import LessonVideo from '@/components/lesson/LessonVideo.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import MultipleChoice from '@/components/exercise/MultipleChoice.astro';
+
+<LessonSection phase="Lis" title="Témoignages | Testimonios" intro="Lee estos testimonios de estudiantes víctimas de acoso escolar.">
+
+> **Paul.** « Ce n'est pas très facile pour moi de faire ce témoignage, mais je me rends compte que c'est assez important pour vous de le lire […]. »
+
+> **Ëm.** « Mes années de collège sont vraiment difficiles. Je suis un peu timide, je n'ai pas beaucoup d'amis… Je ne comprends pas pourquoi être timide c'est un problème pour les autres… […]. »
+
+> **Killian.** « Au lycée j'ai une phobie scolaire qui, mélangée au harcèlement, m'a provoqué trop de séquelles mentales et physiques irréversibles […]. »
+
+> **Ni.** « J'étudie au lycée, je suis victime de beaucoup de moqueries et de violence… Cela a créé un stress post-traumatique. La plupart du temps, je suis trop triste […]. »
+
+</LessonSection>
+
+<FillBlanks
+  title="Les témoignages | Los testimonios"
+  instruction="Complète les phrases avec le mot correct."
+  instructionEs="Completa las frases con la palabra correcta."
+  mode="choose"
+  text={`Pour Paul, parler de la violence scolaire est assez *difficile*, mais il comprend que c'est un thème très *important*.
+Ëm a peu d'*amis*, mais, pour elle, cela n'est pas un *défaut*.
+Dans le cas de Killian, la *phobie* scolaire et le *harcèlement* ont des conséquences sur sa *santé*.
+À cause de la *violence* et des *moqueries*, Ni est trop triste.`}
+/>
+
+<LessonSection phase="Apprends à..." title="Mesurer l'intensité" intro="Los adverbios de intensidad indican cuánto de algo hay, o qué tan intensa es una cualidad.">
+
+<InfoTable headers={['Avec de + un nom', 'Suivis d’un adjectif']} rows={[
+  ['Un peu *de* stress. (+)', '*Très* difficile. (+)'],
+  ['Assez *de* stress. (++)', '*Vraiment* difficile. (++)'],
+  ['Beaucoup *de* stress. (+++)', '*Trop* difficile. (+++)'],
+  ['Trop *de* stress. (++++)', ''],
+]} />
+
+<StudyTip><strong>De</strong> se transforma en <strong>d’</strong> si el sustantivo que sigue empieza con vocal o con h. Observa el testimonio de Ëm: <em>Je n’ai pas beaucoup d’amis.</em></StudyTip>
+
+</LessonSection>
+
+<FillBlanks
+  title="De ou d' ? | ¿De o d’?"
+  instruction="Complète les phrases avec de ou d'."
+  instructionEs="Completa las frases con de o d’."
+  mode="choose"
+  options={['de', "d'"]}
+  text={`Killian a trop *de* problèmes de santé.
+Ëm a beaucoup *de* difficultés au collège à cause de sa timidité.
+Les personnes qui souffrent de violences répétées ont besoin de beaucoup *d'* aide.
+Avoir assez *de* communication avec la famille peut éviter le harcèlement.`}
+/>
+
+<FillBlanks
+  title="Les adverbes d'intensité | Los adverbios de intensidad"
+  instruction="Complète les phrases avec le mot correct."
+  instructionEs="Completa las frases con la expresión correcta."
+  mode="choose"
+  text={`Le soutien de la famille et des amis est *vraiment* indispensable pour une victime de harcèlement.
+Le harcèlement scolaire peut être une situation *assez stressante*.
+*Beaucoup d'étudiants* ne parlent pas de la violence qu'ils subissent parce qu'ils n'ont pas la confiance pour le faire.
+Aujourd'hui, construire des endroits libres de violence est *très important* pour conserver la santé physique et mentale des étudiants.`}
+/>
+
+<LessonSection phase="Vidéo" title="Ton problème, c'est mon problème" intro="Para terminar, trabajarás con dos documentos audiovisuales que te ayudarán a repasar la expresión de la causa y los adverbios de intensidad, y a desarrollar tu comprensión.">
+  <LessonVideo url="https://www.youtube.com/watch?v=Nclf7ELuQGM" title="Ton problème, c'est mon problème" description="Ministère de l'Éducation nationale. (2024, 7 de noviembre). Ton problème, c'est mon problème – Campagne #NonAuHarcèlement 2024-2025 [Video]. YouTube." />
+</LessonSection>
+
+<MultipleChoice
+  title="Ton problème, c'est mon problème"
+  instruction="Regarde la vidéo et réponds aux questions."
+  instructionEs="Mira el video y responde las preguntas en el minuto indicado."
+  questions={[
+    { time: '0:30', question: 'Jade souffre de :', options: ['Fatigue.', 'Cyberharcèlement.', 'Harcèlement.', 'Tristesse.'] },
+    { time: '0:50', question: 'Sa mère appellera le 30 18 parce que :', options: ['Sa fille a un problème.', 'Elle va critiquer le collège.', 'Elle va parler du collège.', 'Elle veut soulager sa fille.'] },
+    { time: '1:48', question: 'Le professeur et Yanis :', options: ['Vont parler avec les camarades de classe.', 'Pensent que le dessin est drôle.', 'Vont trouver une solution ensemble.', "Parleront avec le responsable de l'école."] },
+    { time: '2:35', question: 'Lola est ambassadrice contre le harcèlement. Sa fonction est :', options: ['Faire des conférences contre le harcèlement.', "Parler avec ses camarades victimes de harcèlement à l'école.", "Travailler avec les autorités de l'école.", 'Aider les professeurs.'] },
+    { time: '2:50', question: 'La devise « Ton problème, c’est mon problème » nous dit que :', options: ['Face à un problème, nous devons être indifférents.', "Les autorités de l'école sont responsables de la sécurité des étudiants.", 'Le harcèlement scolaire est un problème de toute la communauté scolaire.', 'Le harcèlement scolaire concerne uniquement les étudiants.'], answer: 2 },
+  ]}
+/>
+
+<LessonSection phase="Vidéo" title="Trois conseils pour lutter contre le harcèlement">
+  <LessonVideo url="https://www.youtube.com/watch?v=xk4jicVAuRI" title="3 conseils pour lutter contre le harcèlement scolaire" description="Thotis. (2024, 20 de septiembre). 3 conseils pour lutter contre le harcèlement scolaire [Video]. YouTube." />
+</LessonSection>
+
+<MultipleChoice
+  title="Grâce à ou à cause de ? | ¿Grâce à o à cause de?"
+  instruction="Regarde la vidéo et choisis le connecteur correct."
+  instructionEs="Mira el video y elige el conector correcto en cada minuto indicado."
+  questions={[
+    { time: '0:19', question: "______ la présence des adultes comme les parents ou le conseiller d'éducation, parler du harcèlement et ne pas rester isolé est plus facile.", options: ['Grâce à', 'À cause de'], answer: 0 },
+    { time: '0:25', question: '______ signalements, les cas de harcèlement peuvent diminuer.', options: ['Grâce aux', 'À cause des'], answer: 0 },
+    { time: '0:47', question: "______ l'isolement de la victime, les harceleurs peuvent devenir plus déterminés. ______ un groupe de soutien (amis, associations), on peut désamorcer des situations de harcèlement.", options: ['Grâce à… À cause de…', 'À cause de… Grâce à…'], answer: 1 },
+    { time: '1:06', question: '______ des mesures comme garder un profil privé et bloquer et signaler les harceleurs, les étudiants peuvent se sentir plus en sécurité sur les réseaux sociaux.', options: ['Grâce à', 'À cause de'], answer: 0 },
+  ]}
+/>

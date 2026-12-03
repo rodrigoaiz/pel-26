@@ -1,0 +1,59 @@
+---
+course: frances-3
+title: "Le verbe pouvoir | El verbo poder"
+subtitle: Doy mi opinión sobre temas de interés comunitario.
+unit:
+  id: unidad-3
+  title: "Agissons ! - Nuestro porvenir"
+  order: 3
+learning:
+  id: aprendizaje-2
+  title: "Je donne mon opinion sur des sujets d'intérêt communautaire - Doy mi opinión sobre temas de interés comunitario"
+  order: 2
+screenOrder: 2
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import WordSearch from '@/components/exercise/WordSearch.astro';
+
+<LessonSection phase="Apprends à..." title="Nous pouvons agir" intro="Para expresar nuestra capacidad de acción usamos el verbo pouvoir, que en español significa poder.">
+
+<InfoTable caption="Pouvoir (présent de l'indicatif)" size="narrow" rows={[['Je', '*peux*'], ['Tu', '*peux*'], ['Il / Elle / On', '*peut*'], ['Nous', '*pouvons*'], ['Vous', '*pouvez*'], ['Ils / Elles', '*peuvent*']]} />
+
+- Face au gaspillage alimentaire, tu **peux** réduire ta consommation de viande.
+- Je **peux** acheter des produits locaux pour préserver la planète.
+- Nous **pouvons** cuisiner seulement les produits que nous allons manger pour ne pas gaspiller.
+
+<StudyTip>
+  Observa el cartel <a href="https://fne.asso.fr/system/files/inline-files/A3_GASPILLAGE_2.PDF" target="_blank" rel="noopener">«Faut pas gâcher ! Changeons nos habitudes !»</a> y encuentra la frase que usa el verbo <em>pouvoir</em> en la tercera bandera roja. <em>Nous pouvons</em> nos recuerda que todos estamos inmersos en el problema del desperdicio de comida y que podemos hacer un cambio.<br />
+  France Nature Environnement. (2013). <em>Faut pas gâcher ! Changeons nos habitudes !</em> [Imagen].
+</StudyTip>
+
+</LessonSection>
+
+<WordSearch
+  title="Les formes du verbe pouvoir | Las formas del verbo poder"
+  instruction="Trouve les différentes conjugaisons du verbe pouvoir au présent."
+  instructionEs="Encuentra las conjugaciones del verbo pouvoir en presente."
+  words={['Je peux', 'Tu peux', 'Il peut', 'Elle peut', 'Nous pouvons', 'Vous pouvez', 'Ils peuvent', 'Elles peuvent']}
+  size={13}
+  seed={11}
+/>
+
+<FillBlanks
+  title="Conjugue le verbe pouvoir | Conjuga el verbo poder"
+  instruction="Complète les phrases avec la conjugaison correcte."
+  instructionEs="Completa las frases con la conjugación correcta."
+  mode="choose"
+  options={['peux', 'peut', 'pouvons', 'pouvez', 'peuvent']}
+  text={`La quantité de déchets solides est très problématique aujourd'hui. Nous *pouvons* apprendre à réduire notre quantité de déchets à la maison et à l'école.
+La biodiversité du Mexique est très riche mais il y a des espèces en danger. Le gouvernement *peut* créer des programmes avec les communautés scolaires pour protéger les espèces de la région.
+Tu *peux* nous aider à transformer la ville. Une action simple comme adopter un arbre près de chez toi peut faire la différence.
+Aujourd'hui, nous consommons beaucoup de produits. Tu *peux* aider ta famille à diminuer les achats si tu fais une liste des produits strictement nécessaires.
+Le Mexique est un pays très grand mais les citoyens ne connaissent pas toute la richesse naturelle de leur pays. Les Mexicains *peuvent* accéder facilement au site officiel du ministère du Tourisme pour connaître les plages, forêts et déserts mexicains.`}
+/>

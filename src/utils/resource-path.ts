@@ -42,3 +42,12 @@ export function documentPath(path: string) {
   if (normalized.startsWith('frances-') || normalized.startsWith('shared/')) return sitePath(`docs/${normalized}`);
   return sitePath(`docs/shared/${normalized}`);
 }
+
+/** Resuelve audios; acepta una ruta completa o una ruta de asignatura. */
+export function audioPath(path: string) {
+  if (isExternal(path)) return path;
+
+  const normalized = path.replace(/^\/+/, '');
+  if (normalized.startsWith('audio/')) return sitePath(normalized);
+  return sitePath(`audio/${normalized}`);
+}

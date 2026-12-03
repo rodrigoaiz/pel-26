@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** Título breve sobre la tabla. */
+  caption?: string;
+  headers?: string[];
+  /** Filas. `*texto*` se resalta (por ejemplo, la terminación de un verbo). */
+  rows: string[][];
+  /** Ancho máximo: `narrow` para conjugaciones, `wide` para tablas de varias columnas. */
+  size?: 'narrow' | 'wide';
+}
+
+const { caption, headers, rows, size = 'wide' } = Astro.props;
+const parts = (cell: string) => cell.split(/\*([^*]+)\*/).map((text, index) => ({ text, strong: index % 2 === 1 }));
+---
+
+<div class:list={['info-table mx-auto my-6 overflow-x-auto rounded-panel border border-border bg-surface-raised', size === 'narrow' ? 'max-w-md' : 'max-w-4xl']}>
+  <table class="w-full border-collapse text-left text-base">
+    {caption && <caption class="border-b border-border px-4 py-3 text-left font-display text-lg font-black text-secondary">{caption}</caption>}
+    {headers && <thead><tr>{headers.map((header) => <th class="border-b border-border bg-secondary-soft px-4 py-2 text-sm font-bold uppercase tracking-wide text-secondary" scope="col">{header}</th>)}</tr></thead>}
+    <tbody>
+      {rows.map((row) => <tr class="border-b border-border/70 last:border-b-0">
+        {row.map((cell, index) => index === 0
+          ? <th class="px-4 py-2 font-semibold text-muted" scope="row">{parts(cell).map((part) => part.strong ? <strong class="text-primary">{part.text}</strong> : part.text)}</th>
+          : <td class="px-4 py-2 font-semibold">{parts(cell).map((part) => part.strong ? <strong class="text-primary">{part.text}</strong> : part.text)}</td>)}
+      </tr>)}
+    </tbody>
+  </table>
+</div>

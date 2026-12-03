@@ -1,0 +1,83 @@
+---
+import Exercise from './Exercise.astro';
+import { parseBlanks, uniqueSorted } from './parse';
+
+interface Props {
+  title: string;
+  instruction?: string;
+  instructionEs?: string;
+  /**
+   * Texto con los huecos marcados entre asteriscos: `Je *vais aller* au parc.`
+   * Cada línea es una oración. Varias respuestas válidas: `*de l'|de l’*`.
+   */
+  text: string;
+  /** `type`: el alumno escribe. `choose`: elige de una lista (arrastrar palabras). */
+  mode?: 'type' | 'choose';
+  /** Opciones de la lista en modo `choose`. Por defecto, todas las respuestas. */
+  options?: string[];
+  /** Palabras de apoyo que se muestran arriba (modo `type`). */
+  bank?: string[];
+  /** Numera las oraciones. */
+  numbered?: boolean;
+  /** Muestra el texto como un párrafo continuo en lugar de una lista. */
+  paragraph?: boolean;
+}
+
+const { title, instruction, instructionEs, text, mode = 'type', options, bank, numbered = true, paragraph = false } = Astro.props;
+const lines = parseBlanks(text);
+const choices = options ?? uniqueSorted(lines.flatMap((line) => line.filter((part) => part.blank).map((part) => part.answers[0])));
+const ListTag = numbered ? 'ol' : 'ul';
+---
+
+<Exercise title={title} instruction={instruction} instructionEs={instructionEs}>
+  {bank && <ul class="m-0 mb-5 flex list-none flex-wrap gap-2 p-0" aria-label="Palabras de apoyo">
+    {bank.map((word) => <li class="rounded-lg border border-border bg-surface-raised px-3 py-1 text-sm font-bold">{word}</li>)}
+  </ul>}
+
+  {paragraph ? (
+    <div class="grid gap-4 text-lg leading-[2.6]">
+      {lines.map((line) => <p class="m-0">
+        {line.map((part) => part.blank ? (
+          <span class="ex-item inline-block" data-item>
+            {mode === 'choose' ? (
+              <select class="ex-field" data-answer={part.answers.join('|')} aria-label="Elige la respuesta">
+                <option value="">—</option>
+                {choices.map((choice) => <option value={choice}>{choice}</option>)}
+              </select>
+            ) : (
+              <input class="ex-field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer={part.answers.join('|')} aria-label="Escribe la respuesta" style={`width: ${Math.max(5, part.answers[0].length + 3)}ch`} />
+            )}
+          </span>
+        ) : <span>{part.text}</span>)}
+      </p>)}
+    </div>
+  ) : (
+    <ListTag class:list={['m-0 grid list-none gap-3 p-0', numbered && 'ex-numbered']}>
+      {lines.map((line) => <li class="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg leading-8">
+        {line.map((part) => part.blank ? (
+          <span class="ex-item inline-block" data-item>
+            {mode === 'choose' ? (
+              <select class="ex-field" data-answer={part.answers.join('|')} aria-label="Elige la respuesta">
+                <option value="">—</option>
+                {choices.map((choice) => <option value={choice}>{choice}</option>)}
+              </select>
+            ) : (
+              <input class="ex-field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer={part.answers.join('|')} aria-label="Escribe la respuesta" style={`width: ${Math.max(5, part.answers[0].length + 3)}ch`} />
+            )}
+          </span>
+        ) : <span>{part.text}</span>)}
+      </li>)}
+    </ListTag>
+  )}
+</Exercise>
+
+<style>
+  .ex-numbered { counter-reset: ex-line; }
+  .ex-numbered > li::before {
+    counter-increment: ex-line;
+    content: counter(ex-line) '.';
+    min-width: 1.6rem;
+    color: var(--pel-secondary);
+    font-weight: 800;
+  }
+</style>

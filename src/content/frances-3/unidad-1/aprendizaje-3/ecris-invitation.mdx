@@ -1,0 +1,90 @@
+---
+course: frances-3
+title: "À toi ! J'écris une invitation | ¡Te toca! Escribo una invitación"
+subtitle: Formulo, mediante oraciones sencillas, una invitación informal.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-3
+  title: "Je formule par des phrases simples une invitation informelle - Formulo, mediante oraciones sencillas, una invitación informal"
+  order: 3
+screenOrder: 1
+status: current
+kind: production
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import MoodleAction from '@/components/lesson/MoodleAction.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+
+<LessonSection phase="Produis" title="¡Es tu turno de escribir una invitación!" intro="No olvides usar los elementos de la lección pasada para que tu invitación esté completa.">
+
+Aquí tienes dos eventos que se llevarán a cabo próximamente. Elige uno para invitar a un amigo o una amiga. Recuerda ser preciso al proponer el día, la hora y el lugar donde se encontrarán.
+
+- <a href="https://www.infoconcert.com/actualites/ino-casablanca-remplie-les-salles-de-concerts-le-rappeur-ajoute-un-3eme-zenith-de-paris-et-des-dates-supplementaires-en-region-23163" target="_blank" rel="noopener">Concert : Ino Casablanca au Zénith de Paris</a>
+- <a href="https://www.tiqets.com/fr/activites-attractions-quebec-c62516/billets-pour-musee-national-des-beaux-arts-du-quebec-mnbaq-billet-d-entree-audioguide-p1072789/" target="_blank" rel="noopener">Musée national des beaux-arts du Québec</a>
+
+### À toi !!! Réponds aux questions avec une phrase pour rédiger ton invitation.
+
+1. L'invitation, c'est pour faire quelle activité ?
+2. Quel jour ?
+3. À quelle heure ?
+4. Quel est le lieu de l'invitation ?
+5. Où est-ce que tu vas retrouver ton ami·e ?
+
+</LessonSection>
+
+<MoodleAction
+  activityKey="f3u1-invitation-ecrite"
+  title="Mon invitation écrite | Mi invitación escrita"
+  description="Haz una frase para responder a cada pregunta y escribe tu invitación. Súbela en formato .pdf o .doc y espera la retroalimentación de tu asesor o asesora. Revisa antes la lista de cotejo."
+  buttonLabel="Subir mi invitación"
+/>
+
+<LessonSection fullWidth>
+
+<Accordion id="f3-lista-cotejo" title="Lista de cotejo: invitación escrita">
+  <InfoTable
+    headers={['Criterio', 'Completamente', 'Parcialmente', 'No']}
+    rows={[
+      ['Comprendí la instrucción', '', '', ''],
+      ['Incluí una fórmula para saludar', '', '', ''],
+      ['Propuse una actividad', '', '', ''],
+      ['Precisé la hora y el lugar', '', '', ''],
+      ['Incluí una fórmula de despedida', '', '', ''],
+    ]}
+  />
+</Accordion>
+
+</LessonSection>
+
+<MoodleAction
+  activityKey="f3u1-invitation-orale"
+  title="Mon invitation à l'oral | Mi invitación oral"
+  description="A partir de tus respuestas anteriores, graba tu invitación en voz alta (.mp3 o .wma). Puedes subirla a Drive y compartir el enlace, o usar Vocaroo. Incluye la razón de la invitación, el lugar, la fecha, la hora y la fórmula para invitar."
+  buttonLabel="Subir mi grabación"
+/>
+
+<LessonSection fullWidth>
+
+<Accordion id="f3-rubrica-audio" title="Rúbrica: invitación oral (10 puntos)">
+  <InfoTable
+    headers={['Criterio', 'La invitación cuenta con…', 'Puntos']}
+    rows={[
+      ['Saludo', 'Un saludo (Bonjour / Salut / Cher / Chère).', '1'],
+      ['Despedida', 'Una despedida (À bientôt / Bonne journée / Au revoir).', '1'],
+      ['Fecha', 'Una fecha clara (samedi prochain / 20 décembre).', '1'],
+      ['Hora', 'Una hora o momento del día (à 8 h 00 / le soir / l’après-midi).', '1'],
+      ['Lugar', 'Un lugar comprensible (parc / cinéma / musée).', '1'],
+      ['Fórmula para invitar', 'Retoma las fórmulas presentadas (tu es libre / ça te dit).', '2'],
+      ['Actividades propuestas', 'Usa los verbos aller, faire o el futur proche.', '2'],
+      ['Pronunciación', 'Es comprensible.', '1'],
+      ['Total', '', '10'],
+    ]}
+  />
+</Accordion>
+
+</LessonSection>

@@ -1,0 +1,16 @@
+---
+import { audioPath } from '@/utils/resource-path';
+
+interface Props {
+  src: string;
+  label: string;
+  caption?: string;
+}
+
+const { src, label, caption } = Astro.props;
+---
+
+<figure class="mx-auto my-6 flex max-w-3xl flex-col gap-3 rounded-panel border border-border bg-surface-raised p-4 sm:flex-row sm:items-center">
+  <figcaption class="font-bold">{label}{caption && <span class="block text-sm font-normal text-muted">{caption}</span>}</figcaption>
+  <audio class="w-full sm:ml-auto sm:max-w-sm" controls preload="none" src={audioPath(src)}></audio>
+</figure>

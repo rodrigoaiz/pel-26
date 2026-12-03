@@ -1,0 +1,98 @@
+---
+import Container from '@/components/ui/Container.astro';
+
+interface Props {
+  /** Título de la actividad (puede ser bilingüe). */
+  title: string;
+  /** Consigna en francés. */
+  instruction?: string;
+  /** Consigna en español. */
+  instructionEs?: string;
+  /** Etiqueta pequeña sobre el título. */
+  label?: string;
+  /** Oculta los botones (por ejemplo, en una sopa de letras que se corrige sola). */
+  hideActions?: boolean;
+}
+
+const { title, instruction, instructionEs, label = 'Activité · Actividad', hideActions = false } = Astro.props;
+---
+
+<section class="exercise border-b border-border bg-surface py-10 sm:py-12" data-exercise data-reveal>
+  <Container>
+    <div class="mx-auto max-w-4xl">
+      <p class="m-0 inline-flex min-h-6 items-center rounded-lg bg-warm-soft px-2 text-xs font-bold uppercase tracking-widest text-primary-hover">{label}</p>
+      <h2 class="mt-3 font-display text-2xl font-black leading-tight tracking-section sm:text-3xl">{title}</h2>
+      {instruction && <p class="mb-0 mt-3 text-base font-semibold leading-7">{instruction}</p>}
+      {instructionEs && <p class="mb-0 mt-1 text-sm leading-6 text-muted">{instructionEs}</p>}
+
+      <div class="exercise-body mt-6">
+        <slot />
+      </div>
+
+      {!hideActions && <div class="mt-7 flex flex-wrap items-center gap-3">
+        <button class="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold text-on-primary transition hover:bg-primary-hover" type="button" data-exercise-check>Comprobar</button>
+        <button class="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface-raised px-4 text-sm font-bold transition hover:border-secondary hover:text-secondary" type="button" data-exercise-solution>Ver respuestas</button>
+        <button class="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-bold text-muted transition hover:text-secondary" type="button" data-exercise-reset>Reintentar</button>
+      </div>}
+      <p class="exercise-feedback mb-0 mt-4 min-h-6 text-sm font-bold" role="status" aria-live="polite" data-exercise-feedback></p>
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+  .exercise-feedback[data-tone='good'] { color: var(--pel-secondary); }
+  .exercise-feedback[data-tone='partial'] { color: var(--pel-primary); }
+
+  .exercise .ex-field {
+    min-height: 2.5rem;
+    border: 1px solid var(--pel-border);
+    border-radius: 0.6rem;
+    background: var(--pel-surface-raised);
+    color: var(--pel-foreground);
+    padding: 0.35rem 0.6rem;
+    font: inherit;
+    font-weight: 650;
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
+  .exercise .ex-field:focus-visible {
+    outline: none;
+    border-color: var(--pel-secondary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pel-secondary) 30%, transparent);
+  }
+
+  .exercise select.ex-field { max-width: 100%; cursor: pointer; }
+
+  .exercise [data-state='correct'],
+  .exercise [data-state='correct'] .ex-field,
+  .exercise .ex-field[data-state='correct'] {
+    border-color: var(--pel-secondary);
+    background-color: var(--pel-secondary-soft);
+  }
+
+  .exercise [data-state='incorrect'],
+  .exercise [data-state='incorrect'] .ex-field,
+  .exercise .ex-field[data-state='incorrect'] {
+    border-color: var(--pel-primary);
+    background-color: var(--pel-warm-soft);
+  }
+
+  .exercise [data-state='solution'] .ex-field,
+  .exercise .ex-field[data-state='solution'] {
+    border-style: dashed;
+    border-color: var(--pel-secondary);
+  }
+
+  .exercise .ex-item {
+    border: 1px solid transparent;
+    border-radius: 0.9rem;
+    transition: background-color 160ms ease-out, border-color 160ms ease-out;
+  }
+
+  .exercise audio { width: 100%; max-width: 22rem; height: 2.5rem; }
+</style>
+
+<script>
+  import { initExercises } from './exercise-client';
+  initExercises();
+</script>

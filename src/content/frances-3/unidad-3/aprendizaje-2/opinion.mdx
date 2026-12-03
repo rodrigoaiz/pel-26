@@ -1,0 +1,74 @@
+---
+course: frances-3
+title: "Donner son opinion | Dar mi opinión"
+subtitle: Doy mi opinión sobre temas de interés comunitario.
+unit:
+  id: unidad-3
+  title: "Agissons ! - Nuestro porvenir"
+  order: 3
+learning:
+  id: aprendizaje-2
+  title: "Je donne mon opinion sur des sujets d'intérêt communautaire - Doy mi opinión sobre temas de interés comunitario"
+  order: 2
+screenOrder: 1
+status: current
+kind: dialogue
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import LessonImage from '@/components/lesson/LessonImage.astro';
+import LessonVideo from '@/components/lesson/LessonVideo.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Bienvenue" title="Qu'est-ce que tu en penses ?" intro="En esta lección conocerás documentos orales en los que se expresa una opinión personal sobre problemáticas sociales que nos atañen a todos, como el desperdicio de alimentos.">
+
+Estos documentos te darán modelos para que des tu punto de vista sobre algún problema social o ambiental. Te familiarizarás con el verbo **pouvoir** (poder) y con las expresiones que te permiten decir lo que piensas. También reflexionarás sobre la importancia de compartir nuestros puntos de vista ante los problemas sociales y ambientales en la escuela, en lo personal y en la familia.
+
+</LessonSection>
+
+<LessonSection phase="Regarde" title="Regarde cette image et cette vidéo">
+  <LessonImage src="frances-3/unidad-3/fr3u3-donner-opinion.webp" alt="Ilustración «Donner son opinion. Qu'est-ce que tu en penses ?» con personajes que dicen: À mon avis…, Je pense que…, Moi, je trouve que…, Je suis pour…, D'après moi…, Je crois que… y Je suis contre…" />
+  <LessonVideo url="https://www.youtube.com/shorts/qUbRw_bj7f0" title="Donner son opinion" width={315} height={560} />
+</LessonSection>
+
+<LessonSection phase="Apprends à..." title="L'expression de l'opinion" intro="Para expresar opiniones usamos estructuras como à mon avis, pour moi, selon moi, il me semble que, je suis d’accord, je ne suis pas d’accord, je pense que, je crois que, j’ai l’impression que o je trouve que.">
+
+- **Selon moi**, il faut protéger la nature.
+- **Je pense qu'**il faut diminuer notre consommation d'eau.
+- **Je trouve que** le gouvernement peut aider les communautés à mieux protéger les parcs.
+- **Il me semble que** nous pouvons organiser une journée de recyclage.
+
+<InfoTable caption="Les expressions de l'opinion" headers={['Expression', 'Uso', 'Ejemplos']} rows={[
+  ['Selon moi', 'Se traduce como «en mi opinión» e introduce una frase. No necesita otro conector, pero va seguida de una coma.', '*Selon moi,* nous pouvons réduire notre consommation d’eau. · *Selon moi,* utiliser le transport en commun est plus écologique qu’acheter une voiture électrique.'],
+  ['Il me semble que', 'Siempre introduce una opinión. Ante vocal se escribe *il me semble qu’*.', '*Il me semble que* la jeunesse a des idées intéressantes pour améliorer notre qualité de vie. · *Il me semble qu’*aujourd’hui l’air est très pollué.'],
+  ['Je pense que', 'Siempre introduce un punto de vista. Ante vocal se escribe *je pense qu’*.', '*Je pense que* réduire la consommation de viande aide à protéger l’environnement. · *Je pense qu’*acheter des produits locaux est une bonne idée.'],
+]} />
+
+</LessonSection>
+
+<FillBlanks
+  title="Selon moi ou il me semble que ? | ¿Selon moi o il me semble que?"
+  instruction="Complète les phrases avec « selon moi », « il me semble qu' » ou « il me semble que »."
+  instructionEs="Completa las frases con «selon moi», «il me semble qu’» o «il me semble que»."
+  mode="choose"
+  options={['selon moi', "il me semble qu'", 'il me semble que']}
+  text={`Trouver des bananes en France pendant toute l'année coûte cher à la planète, *il me semble que* nous pouvons consommer des produits de saison.
+*selon moi*, apprendre à cuisiner des quantités suffisantes est une très bonne idée pour l'économie et pour la santé de l'environnement.
+Les sacs en plastique à usage unique polluent beaucoup ; *selon moi*, les sacs réutilisables sont plus chics et polluent moins.
+*il me semble qu'* il est nécessaire aussi de protéger les espèces animales et végétales endémiques de nos régions.
+Les abeilles sont très importantes pour le fonctionnement de plusieurs écosystèmes, *il me semble que* nous devons les protéger et ne pas les attaquer.`}
+/>
+
+<FillBlanks
+  title="Complète avec l'expression correcte | Completa con la expresión correcta"
+  instruction="Complète avec le mot correct."
+  instructionEs="Completa con la expresión correcta."
+  mode="choose"
+  options={["Je pense qu'", 'Je pense que', 'Il me semble que', 'Selon moi']}
+  text={`La mer est très polluée au Mexique et en France. *Je pense qu'* un programme franco-mexicain pour nettoyer les océans est une bonne idée.
+La planète se réchauffe. *Il me semble que|Je pense que* les écoles doivent former les étudiants pour changer cette situation.
+*Il me semble que|Je pense que* notre société ne consomme pas tous les produits qu'elle élabore. Nous devons commencer à réduire nos consommations.
+Aujourd'hui, il y a un développement important de véhicules électriques. *Selon moi*, ces moyens de transport sont plus écologiques.
+La quantité d'eau dans mon quartier a diminué ces dernières années. *Je pense que|Il me semble que* le gouvernement doit agir et proposer des mesures pour gérer la distribution d'eau.`}
+/>

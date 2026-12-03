@@ -1,0 +1,138 @@
+---
+import Exercise from './Exercise.astro';
+
+interface Props {
+  title: string;
+  instruction?: string;
+  instructionEs?: string;
+  /** Palabras a encontrar, tal como se muestran en la lista. */
+  words: string[];
+  /** Lado de la cuadrícula. */
+  size?: number;
+  /** Semilla para que la sopa de letras sea siempre la misma. */
+  seed?: number;
+}
+
+const { title, instruction, instructionEs, words, size = 12, seed = 7 } = Astro.props;
+
+// En la cuadrícula: mayúsculas, sin acentos ni espacios ("Je peux" → "JEPEUX").
+const toGrid = (word: string) => word.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z]/g, '').toUpperCase();
+
+let state = seed;
+const random = () => {
+  state = (state * 1664525 + 1013904223) % 4294967296;
+  return state / 4294967296;
+};
+
+const directions = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+const grid: string[][] = Array.from({ length: size }, () => Array(size).fill(''));
+const placements: { word: string; label: string; cells: number[] }[] = [];
+
+// Las palabras más largas primero: así caben mejor.
+[...words].sort((a, b) => toGrid(b).length - toGrid(a).length).forEach((label) => {
+  const word = toGrid(label);
+  for (let attempt = 0; attempt < 400; attempt += 1) {
+    const [dr, dc] = directions[Math.floor(random() * directions.length)];
+    const row = Math.floor(random() * size);
+    const col = Math.floor(random() * size);
+    const endRow = row + dr * (word.length - 1);
+    const endCol = col + dc * (word.length - 1);
+    if (endRow < 0 || endRow >= size || endCol < 0 || endCol >= size) continue;
+
+    const cells = [...word].map((_, i) => (row + dr * i) * size + (col + dc * i));
+    const fits = cells.every((cell, i) => {
+      const current = grid[Math.floor(cell / size)][cell % size];
+      return current === '' || current === word[i];
+    });
+    if (!fits) continue;
+
+    cells.forEach((cell, i) => { grid[Math.floor(cell / size)][cell % size] = word[i]; });
+    placements.push({ word, label, cells });
+    return;
+  }
+  throw new Error(`[WordSearch] No cupo la palabra "${label}" en una cuadrícula de ${size}.`);
+});
+
+const alphabet = 'ABCDEFGHIJLMNOPRSTUV';
+grid.forEach((row) => row.forEach((cell, index) => {
+  if (!cell) row[index] = alphabet[Math.floor(random() * alphabet.length)];
+}));
+
+const ordered = words.map((label) => placements.find((placement) => placement.label === label)!);
+---
+
+<Exercise title={title} instruction={instruction} instructionEs={instructionEs} hideActions>
+  <p class="mt-0 text-sm text-muted">Toca la primera letra de una palabra y después la última. Las palabras pueden ir en horizontal, en vertical o en diagonal.</p>
+  <div class="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start" data-wordsearch data-size={size}>
+    <div class="ws-grid mx-auto grid w-full max-w-[34rem] gap-1" style={`grid-template-columns: repeat(${size}, minmax(0, 1fr))`} role="grid" aria-label="Sopa de letras">
+      {grid.flat().map((letter, index) => <button class="ws-cell aspect-square rounded-md border border-border bg-surface-raised text-sm font-black sm:text-base" type="button" data-cell={index} aria-label={`Letra ${letter}, fila ${Math.floor(index / size) + 1}, columna ${(index % size) + 1}`}>{letter}</button>)}
+    </div>
+    <div>
+      <p class="m-0 text-sm font-bold" data-ws-count>0 de {ordered.length} palabras encontradas</p>
+      <ul class="mt-3 grid list-none gap-1 p-0 sm:grid-cols-2 lg:grid-cols-1">
+        {ordered.map((placement) => <li class="ws-word rounded-md px-2 py-1 font-semibold" data-ws-word={placement.word} data-cells={placement.cells.join(',')}>{placement.label}</li>)}
+      </ul>
+      <button class="mt-4 inline-flex min-h-10 items-center rounded-xl border border-border bg-surface-raised px-4 text-sm font-bold transition hover:border-secondary hover:text-secondary" type="button" data-ws-solution>Ver respuestas</button>
+    </div>
+  </div>
+</Exercise>
+
+<style>
+  .ws-cell { transition: background-color 140ms ease-out, color 140ms ease-out; }
+  .ws-cell:hover { border-color: var(--pel-secondary); }
+  .ws-cell[data-selected] { background: var(--pel-highlight); color: #10293f; }
+  .ws-cell[data-found] { background: var(--pel-secondary); border-color: var(--pel-secondary); color: var(--pel-on-navy); }
+  .ws-word[data-found] { background: var(--pel-secondary-soft); color: var(--pel-secondary); text-decoration: line-through; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wordsearch]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = 'true';
+
+    const size = Number(root.dataset.size);
+    const cells = [...root.querySelectorAll<HTMLButtonElement>('[data-cell]')];
+    const words = [...root.querySelectorAll<HTMLElement>('[data-ws-word]')];
+    const count = root.querySelector<HTMLElement>('[data-ws-count]');
+    let start: number | null = null;
+
+    const markFound = (word: HTMLElement) => {
+      word.dataset.found = '';
+      (word.dataset.cells ?? '').split(',').forEach((cell) => cells[Number(cell)]?.setAttribute('data-found', ''));
+      const found = words.filter((item) => item.hasAttribute('data-found')).length;
+      if (count) count.textContent = found === words.length
+        ? `¡Muy bien! Encontraste las ${words.length} palabras.`
+        : `${found} de ${words.length} palabras encontradas`;
+    };
+
+    const lineBetween = (from: number, to: number) => {
+      const r1 = Math.floor(from / size), c1 = from % size;
+      const r2 = Math.floor(to / size), c2 = to % size;
+      const dr = Math.sign(r2 - r1), dc = Math.sign(c2 - c1);
+      const length = Math.max(Math.abs(r2 - r1), Math.abs(c2 - c1));
+      // Solo líneas rectas: horizontal, vertical o diagonal exacta.
+      if (r1 !== r2 && c1 !== c2 && Math.abs(r2 - r1) !== Math.abs(c2 - c1)) return [];
+      return Array.from({ length: length + 1 }, (_, i) => (r1 + dr * i) * size + (c1 + dc * i));
+    };
+
+    cells.forEach((cell, index) => cell.addEventListener('click', () => {
+      if (start === null) {
+        start = index;
+        cell.dataset.selected = '';
+        return;
+      }
+
+      cells[start].removeAttribute('data-selected');
+      const line = lineBetween(start, index);
+      start = null;
+      const key = line.join(',');
+      const reversed = [...line].reverse().join(',');
+      const match = words.find((word) => !word.hasAttribute('data-found') && (word.dataset.cells === key || word.dataset.cells === reversed));
+      if (match) markFound(match);
+    }));
+
+    root.querySelector('[data-ws-solution]')?.addEventListener('click', () => {
+      words.forEach((word) => { if (!word.hasAttribute('data-found')) markFound(word); });
+    });
+  });
+</script>

@@ -1,0 +1,54 @@
+---
+course: frances-3
+title: "Les moments, les heures et les dates | Los momentos, las horas y las fechas"
+subtitle: Identifico los elementos básicos de una invitación escrita.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-1
+  title: "J'identifie les éléments basiques d'une invitation écrite - Identifico los elementos básicos de una invitación escrita"
+  order: 1
+screenOrder: 2
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import LessonImage from '@/components/lesson/LessonImage.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Vocabulaire" title="Quand ? | ¿Cuándo?" intro="Para fijar una cita con tus amigos es importante que sepas indicar el momento del día, la hora, el día de la semana y el mes." fullWidth>
+
+<Accordion id="f3-moments" title="Les moments de la journée | Los momentos del día" open>
+  <LessonImage src="frances-3/unidad-1/fr3u1-moments-journee.webp" alt="Los momentos del día en francés: le matin, le midi, l'après-midi, le soir y la nuit." variant="wide" caption="Elaborado por Claudia Margarita Ponce Sánchez en Canva." />
+</Accordion>
+<Accordion id="f3-heures" title="Les heures | Las horas">
+  <p>Para fijar una reunión con tus amigos es importante que sepas pedir, dar y precisar un horario.</p>
+  <LessonImage src="frances-3/unidad-1/fr3u1-heures.webp" alt="Cómo decir la hora en francés." variant="wide" caption="Elaborado por Claudia Margarita Ponce Sánchez en Canva." />
+</Accordion>
+<Accordion id="f3-jours" title="Les jours de la semaine | Los días de la semana">
+  <LessonImage src="frances-3/unidad-1/fr3u1-jours-semaine.webp" alt="Los días de la semana en francés: lundi, mardi, mercredi, jeudi, vendredi, samedi y dimanche." variant="wide" caption="Elaborado por Claudia Margarita Ponce Sánchez en Canva." />
+</Accordion>
+<Accordion id="f3-mois" title="Les mois de l'année | Los meses del año">
+  <LessonImage src="frances-3/unidad-1/fr3u1-mois-annee.webp" alt="Los doce meses del año en francés, de janvier a décembre." variant="wide" caption="Elaborado por Claudia Margarita Ponce Sánchez en Canva." />
+</Accordion>
+
+</LessonSection>
+
+<LessonSection fullWidth>
+  <LessonImage src="frances-3/unidad-1/fr3u1-phrases-dates.webp" alt="Cinco calendarios con una fecha marcada: domingo 6 de marzo, miércoles, viernes 5 de diciembre, viernes 7 de abril y sábado 8 de octubre." variant="wide" caption="Observa los calendarios antes de completar las frases. Elaborado por Claudia Margarita Ponce Sánchez en Canva." />
+</LessonSection>
+
+<FillBlanks
+  title="Les dates | Las fechas"
+  instruction="Regarde les calendriers et complète les phrases avec les mois de l'année et les jours de la semaine."
+  instructionEs="Observa los calendarios y completa las frases con los meses del año y/o los días de la semana."
+  text={`Anne, je t'invite le *6 mars* au concert.
+Ça te dit d'aller au cinéma le *mercredi* ?
+Je vous invite à mon mariage le *5 décembre*.
+Le *vendredi 7 avril*, l'exposition commence à 18 h 30.
+Le *samedi 8 octobre* la pièce de théâtre finit à 19 h. Après tu veux prendre un verre ?`}
+/>

@@ -1,0 +1,70 @@
+---
+course: frances-3
+title: "Accepter ou refuser | Aceptar o rechazar"
+subtitle: Identifico las estructuras para aceptar o rechazar una invitación.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-2
+  title: "J'identifie les structures pour formuler, accepter ou refuser une invitation - Identifico las estructuras para hacer, aceptar o rechazar una invitación"
+  order: 2
+screenOrder: 2
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import Matching from '@/components/exercise/Matching.astro';
+
+<LessonSection phase="Formules" title="Accepter, refuser" intro="Ahora que ya conoces fórmulas para hacer invitaciones, también debes conocer las expresiones que se usan para aceptarlas o rechazarlas." fullWidth>
+
+<Accordion id="f3-formules-accepter" title="Formules pour accepter une invitation | Fórmulas para aceptar una invitación" open>
+  <ul>
+    <li>Merci de votre / ton invitation.</li>
+    <li>D'accord.</li>
+    <li>C'est d'accord.</li>
+    <li>Avec plaisir !</li>
+    <li>Ça me dit bien de dîner avec toi / vous.</li>
+    <li>C'est une bonne idée !</li>
+    <li>Ça marche ! (familier)</li>
+    <li>Je te remercie de ton invitation. / Je vous remercie de votre invitation.</li>
+  </ul>
+  <p>Mérieux, R. y Loiseau, Y. (2009). <em>Latitudes 1. Méthode de français</em>. Didier.</p>
+</Accordion>
+<Accordion id="f3-formules-refuser" title="Formules pour refuser une invitation | Fórmulas para rechazar una invitación">
+  <ul>
+    <li>Je suis désolé(e), je ne peux pas venir.</li>
+    <li>Ah ! non, ce n'est pas possible samedi.</li>
+    <li>Je n'ai pas envie d'aller au cinéma.</li>
+    <li>On n'est pas libres ce soir.</li>
+    <li>Je suis pris(e).</li>
+    <li>Non, merci. Ça ne me dit rien.</li>
+    <li>Je ne veux pas sortir, je dois travailler.</li>
+  </ul>
+  <p>Mérieux, R. y Loiseau, Y. (2009). <em>Latitudes 1. Méthode de français</em>. Didier.</p>
+</Accordion>
+
+</LessonSection>
+
+<Matching
+  title="Inviter, accepter ou refuser ? | ¿Invitar, aceptar o rechazar?"
+  instruction="Écoute les audios et classe les formules pour inviter, accepter ou refuser une invitation."
+  instructionEs="Escucha los audios y clasifica las fórmulas para invitar, aceptar o rechazar una invitación."
+  options={['Inviter', 'Accepter', 'Refuser']}
+  answerLabel="Intención de la fórmula"
+  items={[
+    { audio: 'frances-3/unidad-1/invitations/tu-es-libre.mp3', prompt: 'Tu es libre ?', answer: 'Inviter' },
+    { audio: 'frances-3/unidad-1/invitations/super-ca-marche.mp3', prompt: 'Super, ça marche !', answer: 'Accepter' },
+    { audio: 'frances-3/unidad-1/invitations/desolee-je-ne-suis-pas-libre.mp3', prompt: 'Désolée, je ne suis pas libre.', answer: 'Refuser' },
+    { audio: 'frances-3/unidad-1/invitations/ca-te-dirait-de-venir.mp3', prompt: 'Ça te dirait de venir ?', answer: 'Inviter' },
+    { audio: 'frances-3/unidad-1/invitations/je-ne-peux-pas-venir.mp3', prompt: 'Je ne peux pas venir.', answer: 'Refuser' },
+    { audio: 'frances-3/unidad-1/invitations/avec-plaisir.mp3', prompt: 'Avec plaisir !', answer: 'Accepter' },
+  ]}
+/>
+
+<LessonSection>
+  <p class="text-sm text-muted">Audios: King, S. y Loiseau, Y. (2008). Piste 51 [Audio]. <em>Latitudes 1. Méthode de français</em>. Didier.</p>
+</LessonSection>

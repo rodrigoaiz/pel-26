@@ -1,0 +1,82 @@
+---
+course: frances-3
+title: "L'expression de la cause | La expresión de la causa"
+subtitle: Comprendo documentos sobre desafíos globales.
+unit:
+  id: unidad-3
+  title: "Agissons ! - Nuestro porvenir"
+  order: 3
+learning:
+  id: aprendizaje-1
+  title: "Je comprends des documents qui parlent des défis globaux - Comprendo documentos sobre desafíos globales"
+  order: 1
+screenOrder: 2
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import Matching from '@/components/exercise/Matching.astro';
+
+<LessonSection phase="Apprends à..." title="Les connecteurs de cause" intro="Cuando queremos expresar las causas de una situación usamos conectores de causa. Unen dos ideas en una relación de causa-consecuencia.">
+
+- Le harcèlement scolaire est un problème grave dans le contexte scolaire, **parce que** tous les étudiants et toutes les étudiantes peuvent être des victimes.
+- Il est important de parler du harcèlement scolaire, **car** c'est une façon de l'éviter.
+- **À cause du** harcèlement, les victimes peuvent souffrir de troubles du sommeil, de difficultés de concentration, ou elles peuvent perdre l'appétit et décider de s'absenter de l'école.
+- **Grâce aux** programmes pour éviter le harcèlement scolaire, les étudiants sont plus conscients des conséquences de leurs actions.
+
+<InfoTable caption="Les connecteurs de cause" headers={['Connecteur', 'Uso', 'Ejemplos']} rows={[
+  ['Parce que / Car', 'Se traducen como «porque» y unen dos frases. Ante vocal, parce que se escribe *parce qu’*.', "J'aime mon lycée *parce qu'*il y a un programme contre le harcèlement scolaire. · J'aime mon lycée *car* il y a un programme contre le harcèlement scolaire."],
+  ['À cause de', 'Siempre introduce una causa *negativa*. De se transforma en du, de la, de l’ o des según el sustantivo.', "*À cause des* insultes, Pierre ne vient pas au lycée. · *À cause de l’*anxiété, l'étudiante demande de l'aide au programme ESPORA du CCH."],
+  ['Grâce à', 'Siempre introduce una causa *positiva*. À se transforma en au, à la, à l’ o aux según el sustantivo.', '*Grâce au* programme ESPORA, les étudiants du CCH ont une meilleure santé mentale. · *Grâce à la* participation des étudiants, l’exposition contre le harcèlement est un succès.'],
+]} />
+
+<StudyTip>
+  <strong>Pourquoi</strong> siempre introduce una pregunta y <strong>parce que</strong> introduce la respuesta.<br />
+  — Pourquoi le harcèlement scolaire est un problème grave ? — Parce que nous tous, nous pouvons être des victimes.
+</StudyTip>
+
+</LessonSection>
+
+<Matching
+  title="Positif ou négatif ? | ¿Positivo o negativo?"
+  instruction="Mets les mots dans la catégorie correcte."
+  instructionEs="Clasifica cada complemento: ¿va con «grâce à» (causa positiva) o con «à cause de» (causa negativa)?"
+  options={['À cause… (négatif)', 'Grâce… (positif)']}
+  items={[
+    { prompt: '… de la phobie scolaire', answer: 'À cause… (négatif)' },
+    { prompt: '… du harcèlement', answer: 'À cause… (négatif)' },
+    { prompt: '… de leurs goûts', answer: 'À cause… (négatif)' },
+    { prompt: '… à l’aide', answer: 'Grâce… (positif)' },
+    { prompt: '… aux programmes contre le harcèlement', answer: 'Grâce… (positif)' },
+    { prompt: '… au soutien des amis', answer: 'Grâce… (positif)' },
+  ]}
+/>
+
+<FillBlanks
+  title="Du, de la, au, aux… | Du, de la, au, aux…"
+  instruction="Complète les phrases avec du, de la, de l', des, au, à la, à l', aux."
+  instructionEs="Completa las frases con du, de la, de l’, des, au, à la, à l’ o aux."
+  bank={['du', 'de la', "de l'", 'des', 'au', 'à la', "à l'", 'aux']}
+  text={`À cause *de l'* apparence, beaucoup de personnes peuvent être victimes de harcèlement.
+Grâce *aux* amis, nous pouvons éviter l'isolement.
+Grâce *au* soutien des autorités, l'école est libre de harcèlement scolaire.
+À cause *de la* phobie scolaire, les étudiants peuvent abandonner leurs cours.
+Grâce *à l'* aide des étudiants, identifier les problèmes de harcèlement est plus facile.`}
+/>
+
+<Matching
+  title="Parce que… | Porque…"
+  instruction="Complète les phrases."
+  instructionEs="Elige la causa que completa cada frase."
+  answerLabel="Causa"
+  items={[
+    { prompt: 'La violence augmente parce que…', answer: "les personnes ne signalent pas l'abus." },
+    { prompt: 'Mes réseaux sociaux sont protégés parce que…', answer: 'je ne partage pas mes mots de passe.' },
+    { prompt: "Je parle de ma vie scolaire avec ma famille parce qu'…", answer: "ils peuvent m'aider si je souffre de harcèlement." },
+    { prompt: 'Il est important de se confier aux autres, parce que…', answer: 'la bonne communication peut éviter des problèmes.' },
+  ]}
+/>

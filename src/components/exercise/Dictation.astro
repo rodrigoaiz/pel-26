@@ -1,0 +1,27 @@
+---
+import Exercise from './Exercise.astro';
+import { audioPath } from '@/utils/resource-path';
+
+interface Props {
+  title: string;
+  instruction?: string;
+  instructionEs?: string;
+  /** Cada audio con la frase que se escucha. */
+  items: { audio: string; answer: string }[];
+}
+
+const { title, instruction, instructionEs, items } = Astro.props;
+---
+
+<Exercise title={title} instruction={instruction} instructionEs={instructionEs}>
+  <p class="mt-0 text-sm text-muted">Puedes escuchar cada audio las veces que necesites. Al comprobar no se toman en cuenta mayúsculas ni signos de puntuación, pero sí los acentos.</p>
+  <ol class="m-0 grid list-none gap-4 p-0">
+    {items.map((item, index) => <li class="ex-item grid gap-3 p-3" data-item>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-bold text-secondary">{index + 1}.</span>
+        <audio controls preload="none" src={audioPath(item.audio)}></audio>
+      </div>
+      <textarea class="ex-field w-full resize-y" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer={item.answer} data-loose aria-label={`Escribe la frase del audio ${index + 1}`}></textarea>
+    </li>)}
+  </ol>
+</Exercise>

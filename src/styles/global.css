@@ -61,14 +61,14 @@ html {
   --pel-navy: #08283d;
   --pel-navy-soft: #123c53;
   --pel-on-navy: #f5fbf8;
-  --pel-primary: #e85f3d;
-  --pel-primary-hover: #c9482b;
+  --pel-primary: #bf4428;
+  --pel-primary-hover: #a3391f;
   --pel-on-primary: #ffffff;
-  --pel-secondary: #168f89;
+  --pel-secondary: #0f7570;
   --pel-secondary-soft: #d9eeea;
   --pel-warm-soft: #f8ded5;
   --pel-highlight: #f4c342;
-  --pel-ring: #168f89;
+  --pel-ring: #0f7570;
   --pel-hero-overlay:
     radial-gradient(ellipse 62% 105% at -8% 8%, rgb(232 95 61 / 0.3) 0%, rgb(244 195 66 / 0.13) 42%, transparent 72%),
     radial-gradient(ellipse 42% 66% at 58% 6%, rgb(22 143 137 / 0.16) 0%, transparent 74%),

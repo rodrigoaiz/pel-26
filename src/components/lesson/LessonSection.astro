@@ -21,7 +21,7 @@ const { id, phase, title, intro, tone = 'default', fullWidth = false } = Astro.p
           {phase && <span class="inline-flex min-h-6 items-center rounded-lg bg-secondary-soft px-2 text-xs font-bold uppercase tracking-widest text-secondary">{phase}</span>}
         </div>
         <div class="min-w-0">
-          {title && <h2 class="m-0 text-wrap font-display text-3xl font-bold leading-none tracking-section sm:text-4xl" style="color: var(--pel-primary)">{title}</h2>}
+          {title && <h2 class="m-0 text-wrap font-display text-3xl font-bold leading-none tracking-section sm:text-4xl" style="color: var(--pel-foreground)">{title}</h2>}
           {intro && <p class="mt-4 text-base leading-7 text-muted">{intro}</p>}
         </div>
       </div>

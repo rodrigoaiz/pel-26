@@ -18,7 +18,7 @@ const {
 // Extract video ID from various YouTube URL formats
 function extractVideoId(input: string): string {
   // Handle youtube.com/watch?v=ID format
-  const youtubeMatch = input.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
+  const youtubeMatch = input.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([^&\n?#]+)/);
   if (youtubeMatch) {
     return youtubeMatch[1];
   }
@@ -34,7 +34,7 @@ const embedUrl = `https://www.youtube.com/embed/${videoId}`;
 const aspectRatio = (height / width) * 100;
 ---
 
-<figure class="my-8 overflow-hidden bg-surface-raised shadow-soft mx-auto max-w-3xl">
+<figure class:list={['my-8 overflow-hidden bg-surface-raised shadow-soft mx-auto', height > width ? 'max-w-xs' : 'max-w-3xl']}>
   <div class="relative" style={`padding-bottom: ${aspectRatio}%`}>
     <iframe
       class="absolute inset-0 h-full w-full"

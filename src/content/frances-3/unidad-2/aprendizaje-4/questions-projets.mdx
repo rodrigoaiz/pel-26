@@ -1,0 +1,89 @@
+---
+course: frances-3
+title: "Poser des questions sur l'avenir | Preguntar sobre el futuro"
+subtitle: Intercambio información sobre planes futuros personales y académicos.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-4
+  title: "J'échange des informations sur des projets futurs - Intercambio información oral o escrita sobre planes futuros"
+  order: 4
+screenOrder: 1
+status: current
+kind: dialogue
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import LessonVideo from '@/components/lesson/LessonVideo.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import Matching from '@/components/exercise/Matching.astro';
+import MultipleChoice from '@/components/exercise/MultipleChoice.astro';
+
+<LessonSection phase="Apprends à..." title="Preguntar y responder" intro="Cuando cuentas tus planes es común que te hagan preguntas para confirmar detalles, dar su opinión o mostrar interés. En esta lección aprenderás a hacer y responder preguntas sobre los planes futuros de otra persona.">
+
+La mayoría de las preguntas contienen un pronombre interrogativo:
+
+<InfoTable size="narrow" headers={['Français', 'Español']} rows={[['Qui', 'quién'], ['Quoi', 'qué'], ['Quand', 'cuándo'], ['Comment', 'cómo'], ['Pourquoi', 'por qué'], ['Où', 'dónde']]} />
+
+</LessonSection>
+
+<FillBlanks
+  title="Les mots interrogatifs | Las palabras interrogativas"
+  instruction="Choisis le mot qui complète correctement les phrases."
+  instructionEs="Elige la palabra que completa correctamente las oraciones."
+  mode="choose"
+  options={['Comment', 'Où', 'Pourquoi', 'Quand', 'qui', 'quoi']}
+  text={`*Où* habiteras-tu ?
+Tu feras *quoi* après tes études universitaires ?
+*Quand* achèteras-tu ta première voiture ?
+Parmi tes amis, *qui* ira à l'université avec toi ?
+*Pourquoi* tu veux étudier le génie ?
+*Comment* feras-tu pour partir à l'étranger ?`}
+/>
+
+<Matching
+  title="Questions et réponses | Preguntas y respuestas"
+  instruction="Relie les réponses avec leur question correcte."
+  instructionEs="Une cada respuesta con su pregunta."
+  answerLabel="Pregunta para la respuesta"
+  items={[
+    { prompt: 'Oui, trois.', answer: 'Tu auras des enfants ?' },
+    { prompt: "Je n'irai pas à l'université.", answer: "Qu'est-ce que tu feras comme études ?" },
+    { prompt: 'Je serai comptable.', answer: "Qu'est-ce que tu feras quand tu seras grand ?" },
+    { prompt: 'Oui, quand je ferai le master.', answer: 'Tu partiras vivre dans un autre pays ?' },
+    { prompt: 'Dans une petite maison.', answer: 'Tu habiteras où ?' },
+  ]}
+/>
+
+<LessonSection phase="Vidéo" title="Qu'est-ce que tu feras quand tu seras grand ?" intro="Mira el video. En cada minuto indicado, elige la pregunta que corresponde a la respuesta que escuchas.">
+  <LessonVideo url="https://www.youtube.com/watch?v=zMG6m5z0-MI" title="Qu'est-ce que tu feras quand tu seras grand ?" />
+</LessonSection>
+
+<MultipleChoice
+  title="Quelle est la question ? | ¿Cuál es la pregunta?"
+  instruction="Regarde la vidéo et choisis la question qui correspond à chaque réponse."
+  instructionEs="Mira el video y elige la pregunta que corresponde a cada respuesta."
+  questions={[
+    { time: '0:08', question: '— ______ ? — Je veux être informaticien.', options: ["Qu'est-ce que tu feras quand tu seras grand ?", "Qu'est-ce que tu veux faire plus tard ?", "Qu'est-ce que tu veux devenir ?"] },
+    { time: '0:14', question: '— ______ ? — J’irai au lycée pour préparer le bac.', options: ['Tu feras quoi à 18 ans ?', "Qu'est-ce que tu prépareras après ?", "Qu'est-ce que tu feras après le collège ?"] },
+    { time: '0:19', question: '— ______ ? — Je veux être infirmière.', options: ['Tu veux faire quoi plus tard ?', 'Tu feras quoi après ?', 'Tu seras où à 18 ans ?'] },
+    { time: '0:26', question: '— ______ ? — Oui, je veux devenir architecte.', options: ["Qu'est-ce que tu feras après ?", 'Tu as une idée pour ton avenir ?', 'Tu feras quoi plus tard ?'] },
+  ]}
+/>
+
+<Matching
+  title="Les projets de Lisa | Los proyectos de Lisa"
+  instruction="Lis les projets de Lisa, puis choisis la réponse à chaque question."
+  instructionEs="Lee los proyectos de Lisa y elige la respuesta a cada pregunta que le hacen."
+  answerLabel="Respuesta de Lisa"
+  items={[
+    { prompt: '— Je ferai des études en arts visuels. — Pourquoi ?', answer: "J'adore dessiner." },
+    { prompt: "— J'irai vivre dans un autre pays. — Dans quel pays ?", answer: 'Aux États-Unis.' },
+    { prompt: "— J'aurai des enfants. — Combien d'enfants ?", answer: 'Une fille et un fils.' },
+    { prompt: '— Je voyagerai beaucoup. — Tu iras où ?', answer: 'En Amérique du Sud.' },
+    { prompt: "— Je deviendrai curatrice d'exposition. — Tu travailleras où ?", answer: 'Dans un musée.' },
+  ]}
+/>

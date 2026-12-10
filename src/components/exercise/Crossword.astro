@@ -1,0 +1,22 @@
+---
+import Exercise from './Exercise.astro';
+
+interface Props {
+  title: string;
+  instruction?: string;
+  instructionEs?: string;
+  /** Pista y palabra. El número de letras se muestra como ayuda. */
+  clues: { clue: string; answer: string }[];
+}
+
+const { title, instruction, instructionEs, clues } = Astro.props;
+---
+
+<Exercise title={title} instruction={instruction} instructionEs={instructionEs} label="Mots croisés · Crucigrama">
+  <ol class="m-0 grid list-none gap-3 p-0">
+    {clues.map((item, index) => <li class="ex-item grid gap-2 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center" data-item>
+      <p class="m-0 leading-7"><span class="font-bold text-secondary">{index + 1}.</span> {item.clue} <span class="text-sm text-muted">({item.answer.length} lettres)</span></p>
+      <input class="ex-field font-mono uppercase tracking-[0.3em]" type="text" maxlength={item.answer.length} autocomplete="off" autocapitalize="characters" spellcheck="false" data-answer={item.answer} aria-label={`Palabra ${index + 1}, ${item.answer.length} letras`} style={`width: ${item.answer.length * 1.6 + 2}ch`} />
+    </li>)}
+  </ol>
+</Exercise>

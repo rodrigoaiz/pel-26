@@ -1,0 +1,85 @@
+---
+course: frances-3
+title: "Les éléments d'une invitation | Los elementos de una invitación"
+subtitle: Identifico los elementos básicos de una invitación escrita.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-1
+  title: "J'identifie les éléments basiques d'une invitation écrite - Identifico los elementos básicos de una invitación escrita"
+  order: 1
+screenOrder: 1
+status: current
+kind: dialogue
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import Matching from '@/components/exercise/Matching.astro';
+
+<LessonSection phase="Bienvenue" title="Bienvenue à l'unité 1 !" intro="En esta unidad aprenderás a interactuar con tus compañeras y compañeros para invitarlos a salir: a un evento, al parque, al cine o a una fiesta. También aprenderás a responder a una invitación para aceptarla, rechazarla o reprogramarla.">
+
+### ¿Qué vas a aprender?
+
+Primero identificarás el vocabulario básico para hacer una invitación. Después conocerás las estructuras para aceptar, rechazar y reprogramar una invitación. Al final de la unidad usarás esas estructuras para formular, aceptar, rechazar o reprogramar una invitación informal.
+
+### ¿Cómo lo vas a lograr?
+
+Leerás y escucharás diálogos breves que te servirán de modelo para tus propias producciones.
+
+</LessonSection>
+
+<LessonSection phase="Apprends à..." title="Inviter, accepter, refuser" intro="En esta primera parte conocerás los elementos necesarios para formular una invitación y para responder a una.">
+
+Para empezar, identifica en toda invitación:
+
+- **¿Quién** hace la invitación?
+- **¿A quién** está dirigida?
+- **¿Para qué** actividad es? (ir al cine, comer, ir a una fiesta…)
+- **¿Cuándo?**, **¿dónde?** y **¿a qué hora** es la cita?
+
+<StudyTip>
+  Consulta el esquema <a href="https://canva.link/dz9uulh22u7m7wg" target="_blank" rel="noopener">«Inviter, accepter, refuser et reprogrammer»</a>, elaborado por Cipactli Nava Mota Dávila.
+</StudyTip>
+
+</LessonSection>
+
+<LessonSection phase="Vocabulaire" title="Les loisirs | Actividades recreativas, culturales y pasatiempos" intro="En las siguientes actividades descubrirás el vocabulario que te puede servir para invitar a alguien a hacer una actividad." />
+
+<Matching
+  title="Les lieux | Los lugares"
+  instruction="Relie les images (a, b, c, d, e et f) avec les lieux."
+  instructionEs="Relaciona las imágenes (a, b, c, d, e y f) con los lugares."
+  image="frances-3/unidad-1/fr3u1-lieux.webp"
+  imageAlt="Seis fotografías: a) un parque, b) una sala de cine, c) un restaurante, d) un escenario de teatro, e) un concierto, f) una fiesta infantil."
+  answerLabel="Lugar de la imagen"
+  items={[
+    { prompt: 'Image a)', answer: 'Le parc' },
+    { prompt: 'Image b)', answer: 'Le cinéma' },
+    { prompt: 'Image c)', answer: 'Le restaurant' },
+    { prompt: 'Image d)', answer: 'Le théâtre' },
+    { prompt: 'Image e)', answer: 'Le concert' },
+    { prompt: 'Image f)', answer: 'La fête' },
+  ]}
+/>
+
+<Matching
+  title="Qu'est-ce qu'on fait avec les amis ? | ¿Qué hacemos con los amigos?"
+  instruction="Écoute les audios et choisis l'activité correspondante."
+  instructionEs="Escucha los audios y elige la actividad que corresponde a cada uno."
+  answerLabel="Actividad del audio"
+  items={[
+    { audio: 'frances-3/unidad-1/loisirs/aller-au-cinema.mp3', answer: 'aller au cinéma' },
+    { audio: 'frances-3/unidad-1/loisirs/faire-du-sport.mp3', answer: 'faire du sport' },
+    { audio: 'frances-3/unidad-1/loisirs/organiser-un-pique-nique.mp3', answer: 'organiser un pique-nique' },
+    { audio: 'frances-3/unidad-1/loisirs/aller-a-un-concert.mp3', answer: 'aller à un concert' },
+    { audio: 'frances-3/unidad-1/loisirs/jouer-aux-jeux-video.mp3', answer: 'jouer aux jeux vidéo' },
+    { audio: 'frances-3/unidad-1/loisirs/faire-du-shopping.mp3', answer: 'faire du shopping' },
+    { audio: 'frances-3/unidad-1/loisirs/se-balader-a-velo.mp3', answer: 'se balader à vélo' },
+    { audio: 'frances-3/unidad-1/loisirs/aller-au-parc.mp3', answer: 'aller au parc' },
+    { audio: 'frances-3/unidad-1/loisirs/sortir-manger.mp3', answer: 'sortir manger' },
+    { audio: 'frances-3/unidad-1/loisirs/faire-une-fete.mp3', answer: 'faire une fête' },
+  ]}
+/>

@@ -1,0 +1,52 @@
+---
+import Exercise from './Exercise.astro';
+import { uid } from './parse';
+import { imagePath } from '@/utils/resource-path';
+
+type Question = {
+  question: string;
+  options: string[];
+  /** Índice (desde 0) de la opción correcta. Sin él, la pregunta no se califica. */
+  answer?: number;
+  /** Minuto del video en que aparece la pregunta, por ejemplo `0:22`. */
+  time?: string;
+};
+
+interface Props {
+  title: string;
+  instruction?: string;
+  instructionEs?: string;
+  questions: Question[];
+  image?: string;
+  imageAlt?: string;
+}
+
+const { title, instruction, instructionEs, questions, image, imageAlt = '' } = Astro.props;
+const group = uid('mc');
+const graded = questions.some((question) => question.answer !== undefined);
+const selfCheck = questions.some((question) => question.answer === undefined);
+---
+
+<Exercise title={title} instruction={instruction} instructionEs={instructionEs} hideActions={!graded}>
+  {image && <img class="mx-auto mb-6 block h-auto w-full max-w-xl rounded-panel border border-border bg-white" src={imagePath(image)} alt={imageAlt} loading="lazy" decoding="async" />}
+  {selfCheck && <p class="mt-0 text-sm text-muted">{graded ? 'Algunas preguntas' : 'Estas preguntas'} son de autoevaluación: elige tu respuesta y compárala con lo que ves en el video.</p>}
+  <ol class="m-0 grid list-none gap-4 p-0">
+    {questions.map((question, index) => {
+      const name = `${group}-${index}`;
+      return <li>
+        <fieldset class="ex-item m-0 min-w-0 border-border p-4" data-item data-choice data-answer={question.answer === undefined ? undefined : question.options[question.answer]}>
+          <legend class="float-left mb-3 w-full p-0 text-base font-bold leading-7">
+            {question.time && <span class="mr-2 inline-flex rounded-md bg-secondary-soft px-2 text-xs font-bold uppercase tracking-wider text-secondary">Minuto {question.time}</span>}
+            <span class="text-secondary">{index + 1}.</span> {question.question}
+          </legend>
+          <div class="clear-both grid gap-2">
+            {question.options.map((option, optionIndex) => <label class="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-1.5 leading-6 hover:bg-secondary-soft">
+              <input class="mt-1 size-4 shrink-0 accent-[var(--pel-secondary)]" type="radio" name={name} value={option} id={`${name}-${optionIndex}`} />
+              <span>{option}</span>
+            </label>)}
+          </div>
+        </fieldset>
+      </li>;
+    })}
+  </ol>
+</Exercise>

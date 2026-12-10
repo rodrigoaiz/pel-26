@@ -1,0 +1,59 @@
+---
+course: frances-3
+title: "Le harcèlement scolaire | El acoso escolar"
+subtitle: Comprendo documentos sobre desafíos globales.
+unit:
+  id: unidad-3
+  title: "Agissons ! - Nuestro porvenir"
+  order: 3
+learning:
+  id: aprendizaje-1
+  title: "Je comprends des documents qui parlent des défis globaux - Comprendo documentos sobre desafíos globales"
+  order: 1
+screenOrder: 1
+status: current
+kind: dialogue
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import LessonImage from '@/components/lesson/LessonImage.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import WordSearch from '@/components/exercise/WordSearch.astro';
+
+<LessonSection phase="Bienvenue" title="Bienvenue à l'unité 3 !" intro="En esta lección comprenderás textos sobre problemáticas internacionales y locales, como el acoso escolar.">
+
+Para entender mejor estos documentos te familiarizarás con las **expresiones de causa** y los **adverbios de intensidad**. También repasarás la expresión del futuro y reflexionarás sobre la importancia de interactuar con responsabilidad en espacios virtuales, como las redes sociales.
+
+</LessonSection>
+
+<LessonSection phase="Lis" title="Regarde cette infographie" intro="Observa la infografía y después completa las frases.">
+  <LessonImage
+    src="frances-3/unidad-3/fr3u3-infographie-harcelement.webp"
+    alt="Infografía «Le harcèlement scolaire»: define el acoso escolar como violencias repetidas contra un compañero, describe sus formas (insultos, burlas, aislamiento), sus causas, sus consecuencias y dónde pedir ayuda."
+    caption="Pineau-Hamaguchi, A. (2024, 22 de enero). Le harcèlement scolaire [Infografía]. Harmonie Santé."
+  />
+</LessonSection>
+
+<FillBlanks
+  title="L'infographie | La infografía"
+  instruction="Complète les phrases avec le mot correct."
+  instructionEs="Completa las frases con la palabra correcta."
+  mode="choose"
+  text={`La thématique de l'infographie est *le harcèlement scolaire*.
+Le harcèlement scolaire suppose la présence de *violences répétées* contre *un camarade*.
+Les *insultes* constituent une forme de harcèlement.
+À cause du *harcèlement* la victime peut *s'isoler*.
+Les causes du harcèlement sont liées à la *différence* et à la stigmatisation d'aspects comme *l'apparence* physique ou les *goûts* originaux.
+Le *suicide* peut être une conséquence extrême du harcèlement.
+25 % des collégiens sont *victimes* de cyberharcèlement.
+Pour avoir de l'aide, on peut *téléphoner* à un numéro disponible 24 h/24, 7 j/7.`}
+/>
+
+<WordSearch
+  title="Le vocabulaire du harcèlement | El vocabulario del acoso"
+  instruction="Trouve les mots de la liste."
+  instructionEs="Encuentra las palabras de la lista."
+  words={['isolement', 'moqueries', 'stigmatisation', 'insultes', 'phobie', 'dépression', 'violence', 'suicide', 'menace', 'tristesse']}
+  size={14}
+  seed={31}
+/>

@@ -1,0 +1,112 @@
+---
+course: frances-3
+title: "Quand… et si… | Cuando… y si…"
+subtitle: Expreso de manera oral o escrita planes futuros a corto y largo plazo.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-3
+  title: "J'exprime des projets futurs à court et à long terme - Expreso de manera oral o escrita planes futuros a corto y largo plazo"
+  order: 3
+screenOrder: 1
+status: current
+kind: production
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import Matching from '@/components/exercise/Matching.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Apprends à..." title="Quand + futur simple" intro="Para hablar del futuro con precisión necesitas expresiones que sitúen tus acciones en el tiempo. Una de las más comunes es quand seguida de un verbo en futuro.">
+
+Esta estructura equivale a la que en español usa el subjuntivo: «Cuando yo tenga…», «Cuando ella sea…».
+
+- *Quand j'aurai 30 ans, je serai docteur.* (Cuando tenga 30 años, seré doctor.)
+- *Quand Mélissa sera professeure, elle n'aura plus de temps libre.* (Cuando Melissa sea profesora, no tendrá tiempo libre.)
+- *On visitera le Zócalo quand tu viendras au Mexique.* (Visitaremos el Zócalo cuando vengas a México.)
+
+<StudyTip>Fíjate en que, con <strong>quand</strong>, en francés los dos verbos se conjugan en futur simple.</StudyTip>
+
+</LessonSection>
+
+<Matching
+  title="Les projets de Marine | Los proyectos de Marine"
+  instruction="Utilise les phrases proposées pour parler des projets de Marine (10 ans)."
+  instructionEs="Utiliza las oraciones propuestas para hablar de los proyectos de Marine (10 años)."
+  options={["j'irai au lycée.", "je ferai des études à l'université.", "je finirai l'université.", "j'aurai mon premier emploi.", "j'aurai des enfants.", 'je prendrai ma retraite.']}
+  items={[
+    { prompt: "Quand j'aurai 15 ans,", answer: "j'irai au lycée." },
+    { prompt: "Quand j'aurai 18 ans,", answer: "je ferai des études à l'université." },
+    { prompt: "Quand j'aurai 22 ans,", answer: "je finirai l'université." },
+    { prompt: "Quand j'aurai 23 ans,", answer: "j'aurai mon premier emploi." },
+    { prompt: "Quand j'aurai 30 ans,", answer: "j'aurai des enfants." },
+    { prompt: "Quand j'aurai 65 ans,", answer: 'je prendrai ma retraite.' },
+  ]}
+/>
+
+<LessonSection phase="Apprends à..." title="Faire des hypothèses au futur" intro="Algunos proyectos no son definitivos: dependen de que una circunstancia se dé o no. Para expresar esa incertidumbre hacemos hipótesis.">
+
+<InfoTable headers={['Exemple', 'Structure']} rows={[
+  ["S'il pleut demain, je ne vais pas sortir.", '*Si* + présent + futur proche'],
+  ['Si je ne trouve pas un bon emploi, je ferai un master.', '*Si* + présent + futur simple'],
+]} />
+
+<StudyTip>Para usar el futur proche y el futur simple toma en cuenta la progresión de los eventos: cuál ocurre primero y cuál después.</StudyTip>
+
+</LessonSection>
+
+<LessonSection phase="Révision" title="Repaso: el presente" intro="Para formar hipótesis necesitas el presente. Repasa la conjugación de los tres grupos de verbos." fullWidth>
+
+<Accordion id="f3-present-er" title="Premier groupe : verbes en -ER (parler)">
+  <p>Quita la terminación <strong>-er</strong> y agrega las terminaciones del presente. La terminación <strong>-ent</strong> de la tercera persona del plural no se pronuncia. <strong>Aller</strong> es el único verbo en -er que pertenece al tercer grupo.</p>
+  <InfoTable size="narrow" rows={[['Je', 'parl*e*'], ['Tu', 'parl*es*'], ['Il / Elle / On', 'parl*e*'], ['Nous', 'parl*ons*'], ['Vous', 'parl*ez*'], ['Ils / Elles', 'parl*ent*']]} />
+</Accordion>
+<Accordion id="f3-present-ir" title="Deuxième groupe : verbes en -IR (finir)">
+  <p>Quita la última consonante <strong>-r</strong> y agrega las terminaciones.</p>
+  <InfoTable size="narrow" rows={[['Je', 'fini*s*'], ['Tu', 'fini*s*'], ['Il / Elle / On', 'fini*t*'], ['Nous', 'fini*ssons*'], ['Vous', 'fini*ssez*'], ['Ils / Elles', 'fini*ssent*']]} />
+</Accordion>
+<Accordion id="f3-present-3" title="Troisième groupe : vendre, partir, avoir, aller">
+  <p>Es el grupo más variable. Sus terminaciones pueden ser -re (vendre), -ir (partir), -oir (avoir) y -er (solo aller).</p>
+  <div class="grid gap-x-6 sm:grid-cols-2">
+    <InfoTable caption="Vendre" size="narrow" rows={[['Je', 'vend*s*'], ['Tu', 'vend*s*'], ['Il / Elle / On', 'vend'], ['Nous', 'vend*ons*'], ['Vous', 'vend*ez*'], ['Ils / Elles', 'vend*ent*']]} />
+    <InfoTable caption="Partir" size="narrow" rows={[['Je', 'par*s*'], ['Tu', 'par*s*'], ['Il / Elle / On', 'par*t*'], ['Nous', 'part*ons*'], ['Vous', 'part*ez*'], ['Ils / Elles', 'part*ent*']]} />
+    <InfoTable caption="Avoir" size="narrow" rows={[["J'", 'ai'], ['Tu', 'as'], ['Il / Elle / On', 'a'], ['Nous', 'avons'], ['Vous', 'avez'], ['Ils / Elles', 'ont']]} />
+    <InfoTable caption="Aller" size="narrow" rows={[['Je', 'vais'], ['Tu', 'vas'], ['Il / Elle / On', 'va'], ['Nous', 'allons'], ['Vous', 'allez'], ['Ils / Elles', 'vont']]} />
+  </div>
+  <p>Los verbos en <strong>-dre</strong> (répondre, descendre, perdre) nunca llevan la <strong>-t</strong> de la tercera persona del singular. En <strong>partir</strong>, para je y tu se quita también la <strong>t</strong> y se agrega <strong>s</strong>. Con <strong>avoir</strong>, la <em>e</em> de <em>je</em> se apostrofa: <em>j'ai</em>; y <em>il y a</em> significa «hay».</p>
+  <p>Algunos verbos solo se conjugan con <em>il</em>: <em>pleuvoir → il pleut</em>, <em>s'agir → il s'agit</em>.</p>
+</Accordion>
+
+</LessonSection>
+
+<Matching
+  title="Des hypothèses logiques | Hipótesis lógicas"
+  instruction="Relie les phrases pour créer des hypothèses logiques. Attention au futur proche ou au futur simple."
+  instructionEs="Une las oraciones para hacer hipótesis lógicas. Cuidado con el futur proche o el futur simple."
+  options={['je connaîtrai le monde.', 'je ferai un échange académique.', 'je travaillerai à la maison.', 'je vais avoir des bonnes notes.', 'on va manger ensemble.', 'je porterai un manteau.']}
+  items={[
+    { prompt: "Si j'étudie,", answer: 'je vais avoir des bonnes notes.' },
+    { prompt: 'Si tu viens chez moi demain,', answer: 'on va manger ensemble.' },
+    { prompt: "S'il fait froid en hiver,", answer: 'je porterai un manteau.' },
+    { prompt: "Si j'apprends le français,", answer: 'je ferai un échange académique.' },
+    { prompt: 'Si je voyage beaucoup,', answer: 'je connaîtrai le monde.' },
+    { prompt: 'Si je deviens programmeur / programmeuse,', answer: 'je travaillerai à la maison.' },
+  ]}
+/>
+
+<FillBlanks
+  title="Choisis l'option correcte | Elige la opción correcta"
+  instruction="Choisis l'option correcte pour compléter les phrases."
+  instructionEs="Elige la opción correcta para completar las oraciones."
+  mode="choose"
+  text={`Si Nora *vient*, je *vais être* content.
+Quand j'*aurai* 30 ans, je *travaillerai* dans un bureau.
+Si un jour j'*habite* à l'étranger, j'*apprendrai* une nouvelle culture.
+Quand je *finirai* le lycée, je *commencerai* mes études universitaires.
+Quand je *trouverai* un emploi, je *n'aurai plus* de temps libre.`}
+/>

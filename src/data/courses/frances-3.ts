@@ -4,8 +4,8 @@ export const frances3 = {
   slug: 'frances-3',
   title: 'Francés III',
   plan: 'Plan nuevo',
-  description: 'Un espacio de trabajo para organizar el siguiente tramo de tu recorrido en francés.',
-  status: 'Índice tentativo',
-  heroTitle: 'Francés III: nuevas ideas para conversar.',
+  description: 'Aprenderás a proponer, aceptar, rechazar y reprogramar actividades a corto plazo; a exponer tus proyectos personales, desde el fin de semana hasta tu vida profesional; y a formular propuestas de acción para mejorar el mundo que compartimos.',
+  status: 'Contenidos',
+  heroTitle: 'Francés III: invitar, proyectar y actuar.',
   bilingual: true
 } satisfies Course;

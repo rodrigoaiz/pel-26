@@ -11,30 +11,33 @@ interface Props {
   screens?: LessonScreen[];
   position?: number;
   learningLabel?: string;
+  prevHref?: string;
+  prevLabel?: string;
+  nextHref?: string;
+  nextLabel?: string;
 }
 
-const { coursePath = 'frances-1', courseName = 'Francés I', screens = [], position = 1, learningLabel = 'este aprendizaje' } = Astro.props;
-// Anterior/siguiente dentro del aprendizaje; el pie de página cruza aprendizajes y unidades.
-const prev = screens[position - 2];
-const next = screens[position];
+const { coursePath = 'frances-1', courseName = 'Francés I', screens = [], position = 1, learningLabel = 'este aprendizaje', prevHref, prevLabel, nextHref, nextLabel } = Astro.props;
+// Anterior/siguiente siguen el recorrido completo del curso, igual que el pie de
+// página: al terminar un aprendizaje, la flecha lleva al siguiente.
 const stepClass = 'grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-surface transition hover:border-secondary hover:bg-secondary-soft hover:text-secondary';
 ---
 
 <header class="sticky top-0 z-30 border-b border-border/80 bg-surface/95 backdrop-blur-md">
   <Container class="flex min-h-16 items-center justify-between gap-2 py-2 sm:gap-4">
-    <a class="inline-flex min-h-10 min-w-0 items-center gap-2 rounded-lg font-bold no-underline hover:text-secondary" href={sitePath(`${coursePath}/`)} aria-label={`Volver a ${courseName}`}>
-      <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      <span class="hidden truncate sm:inline">{courseName}</span>
+    <a class="inline-flex min-h-10 min-w-0 items-center gap-2 rounded-lg px-1 font-bold no-underline hover:text-secondary" href={sitePath(`${coursePath}/`)} title={`Todas las unidades de ${courseName}`}>
+      <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span class="hidden truncate sm:inline">{courseName}</span><span class="sr-only sm:hidden">{courseName}: todas las unidades</span>
     </a>
-    {screens.length > 1 && <nav class="flex items-center gap-1" aria-label={`Pantallas de ${learningLabel}`}>
-      <a class:list={[stepClass, !prev && 'pointer-events-none opacity-30']} href={prev?.href} aria-label="Pantalla anterior" aria-disabled={!prev || undefined}><ArrowIcon direction="left" class="size-4" /></a>
+    <nav class="flex items-center gap-1" aria-label="Pantalla anterior y siguiente">
+      <a class:list={[stepClass, !prevHref && 'pointer-events-none opacity-30']} href={prevHref} aria-label={prevLabel ? `Pantalla anterior: ${prevLabel}` : 'Pantalla anterior'} title={prevLabel} aria-disabled={!prevHref || undefined}><ArrowIcon direction="left" class="size-4" /></a>
       <p class="m-0 min-w-14 text-center leading-tight">
-        <span class="hidden text-sm font-semibold text-muted sm:inline">{learningLabel} · </span>
+        <span class="sr-only">{learningLabel} · </span>
         <span class="block text-[10px] font-bold uppercase tracking-widest text-muted sm:inline sm:text-sm sm:normal-case sm:tracking-normal sm:text-secondary">Pantalla</span>
         <span class="text-sm font-bold text-secondary"> {position} de {screens.length}</span>
       </p>
-      <a class:list={[stepClass, !next && 'pointer-events-none opacity-30']} href={next?.href} aria-label="Pantalla siguiente" aria-disabled={!next || undefined}><ArrowIcon class="size-4" /></a>
-    </nav>}
+      <a class:list={[stepClass, !nextHref && 'pointer-events-none opacity-30']} href={nextHref} aria-label={nextLabel ? `Pantalla siguiente: ${nextLabel}` : 'Pantalla siguiente'} title={nextLabel} aria-disabled={!nextHref || undefined}><ArrowIcon class="size-4" /></a>
+    </nav>
     <div class="flex items-center gap-2">
       <a class="hidden min-h-10 items-center rounded-xl px-3 text-sm font-bold text-muted no-underline transition hover:bg-secondary-soft hover:text-secondary lg:inline-flex" href="/?theme=moove">Mis cursos</a>
       <ThemeToggle />

@@ -1,0 +1,105 @@
+---
+course: frances-3
+title: "Le futur proche | El futuro próximo"
+subtitle: Hablo de mis proyectos a corto plazo.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-1
+  title: "J'identifie les éléments basiques d'une invitation écrite - Identifico los elementos básicos de una invitación escrita"
+  order: 1
+screenOrder: 3
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import MultipleChoice from '@/components/exercise/MultipleChoice.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import Dictation from '@/components/exercise/Dictation.astro';
+
+<LessonSection phase="Apprends à..." title="Demain, je vais jouer avec mes amis" intro="Ahora vas a aprender a hablar de tus proyectos a corto plazo.">
+
+Para hablar de acciones que realizarás inmediatamente o pronto —en la tarde, mañana, este fin de semana— puedes usar el **futur proche** («futuro próximo»). También usas este tiempo para mostrar seguridad sobre lo que vas a hacer.
+
+Para formarlo se usa el verbo **aller** (ir) en presente, más el verbo de la acción principal en **infinitivo**.
+
+<InfoTable
+  caption="Futur proche = aller (présent) + infinitif"
+  size="narrow"
+  rows={[
+    ['Je', '*vais* jouer'],
+    ['Tu', '*vas* jouer'],
+    ['Il / Elle / On', '*va* jouer'],
+    ['Nous', '*allons* jouer'],
+    ['Vous', '*allez* jouer'],
+    ['Ils / Elles', '*vont* jouer'],
+  ]}
+/>
+
+Por ejemplo: *Demain, je vais jouer avec mes amis.* (Mañana voy a jugar con mis amigos.)
+
+</LessonSection>
+
+<LessonSection phase="Vidéo" title="Futur proche des verbes simples" intro="Mira el siguiente video para entender mejor cómo funciona este tiempo. Después responde las preguntas.">
+
+<StudyTip>
+  <a href="https://www.bing.com/videos/riverview/relatedvideo?q=futur+proche+la+prof+elisabeth&mid=72321CF84CAE6D477F4D72321CF84CAE6D477F4D&mcid=E7B20640E1EF4C048E633EEFF2D5379E&FORM=VIRE" target="_blank" rel="noopener"><strong>Ver el video «Futur proche des verbes simples en français. Niveau A1 de FLE»</strong></a> (se abre en otra pestaña).<br />
+  Canal La prof Elisabeth. (13 de febrero de 2020). <em>Futur proche des verbes simples en français. Niveau A1 de FLE</em> [Archivo de video]. YouTube.
+</StudyTip>
+
+</LessonSection>
+
+<MultipleChoice
+  title="Vidéo : le futur proche | Video: el futuro próximo"
+  instruction="Réponds aux questions de la vidéo."
+  instructionEs="Responde las preguntas mientras ves el video."
+  questions={[
+    {
+      time: '0:22',
+      question: '¿Qué verbo hay que conjugar en presente?',
+      options: ['Le verbe avoir (el verbo tener).', 'Le verbe aller (el verbo ir).', 'Le verbe aimer (el verbo gustar).', 'Le verbe faire (el verbo hacer).'],
+      answer: 1,
+    },
+    {
+      time: '0:45',
+      question: '¿Qué hay que poner después del verbo ir en presente?',
+      options: ['El complemento.', 'No hay que poner nada.', 'Otro verbo en presente.', 'Un verbo en infinitivo.'],
+      answer: 3,
+    },
+    {
+      time: '1:20',
+      question: 'Las frases «Je ne vais pas manger.» y «Nous n’allons pas étudier.» son:',
+      options: ['Frases negativas en futur proche.', 'Frases afirmativas en futur proche.'],
+      answer: 0,
+    },
+  ]}
+/>
+
+<FillBlanks
+  title="La semaine d'Enzo | La semana de Enzo"
+  instruction="Mets les verbes au futur proche dans la phrase correcte."
+  instructionEs="Coloca los verbos conjugados en futur proche en la frase que corresponda."
+  mode="choose"
+  text={`Lundi matin je *vais aller* (aller) au gym et après je *vais prendre* (prendre) un café.
+Mercredi à midi Enzo *va jouer* (jouer) au basketball avec ses amis.
+Vendredi Enzo et Marie *vont assister* (assister) à leur classe de piano à 18 heures.
+Samedi soir ma famille et moi, nous *allons regarder* (regarder) un film.
+Dimanche tu *vas faire* (faire) tes devoirs ?`}
+/>
+
+<Dictation
+  title="Dictée | Dictado"
+  instruction="Écoute les phrases à ton rythme. Écris-les dans l'espace blanc."
+  instructionEs="Escucha las siguientes frases a tu ritmo y escríbelas en el espacio."
+  items={[
+    { audio: 'frances-3/unidad-1/dictee/dictee-1.mp3', answer: "Bonjour, qu'est-ce que tu vas faire samedi matin ?" },
+    { audio: 'frances-3/unidad-1/dictee/dictee-2.mp3', answer: 'Samedi matin, je vais faire mes devoirs et puis après je vais réparer mon vélo.' },
+    { audio: 'frances-3/unidad-1/dictee/dictee-3.mp3', answer: "Et toi, qu'est-ce que tu vas faire ce week-end ?" },
+    { audio: 'frances-3/unidad-1/dictee/dictee-4.mp3', answer: 'Je vais aller au cinéma pour voir un film.' },
+  ]}
+/>

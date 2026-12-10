@@ -1,0 +1,56 @@
+---
+import Exercise from './Exercise.astro';
+import { uniqueSorted } from './parse';
+import { audioPath, imagePath } from '@/utils/resource-path';
+
+type MatchItem = {
+  /** Texto de la izquierda (puede omitirse si hay audio o imagen). */
+  prompt?: string;
+  /** Respuesta correcta; varias válidas separadas por `|`. */
+  answer: string;
+  /** Audio para escuchar (ruta relativa a `audio/`). */
+  audio?: string;
+  /** Imagen pequeña junto al enunciado (ruta relativa a `images/`). */
+  image?: string;
+  imageAlt?: string;
+};
+
+interface Props {
+  title: string;
+  instruction?: string;
+  instructionEs?: string;
+  items: MatchItem[];
+  /** Opciones de la lista. Por defecto, todas las respuestas en orden alfabético. */
+  options?: string[];
+  /** Imagen de referencia sobre el ejercicio. */
+  image?: string;
+  imageAlt?: string;
+  /** Texto de referencia (una carta, un mensaje) sobre el ejercicio. */
+  reference?: string;
+  /** Rótulo de la columna de respuestas, para lectores de pantalla. */
+  answerLabel?: string;
+}
+
+const { title, instruction, instructionEs, items, options, image, imageAlt = '', reference, answerLabel = 'Respuesta' } = Astro.props;
+const choices = options ?? uniqueSorted(items.map((item) => item.answer.split('|')[0]));
+---
+
+<Exercise title={title} instruction={instruction} instructionEs={instructionEs}>
+  {image && <img class="mb-6 block h-auto w-full rounded-panel border border-border bg-white" src={imagePath(image)} alt={imageAlt} loading="lazy" decoding="async" />}
+  {reference && <blockquote class="mb-6 ml-0 whitespace-pre-line rounded-panel border border-border bg-surface-raised p-5 text-base leading-7">{reference}</blockquote>}
+
+  <ol class="m-0 grid list-none gap-2 p-0">
+    {items.map((item, index) => <li class="ex-item grid gap-3 px-3 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.8fr)] sm:items-center" data-item>
+      <div class="flex min-w-0 flex-wrap items-center gap-3">
+        <span class="font-bold text-secondary">{index + 1}.</span>
+        {item.image && <img class="size-20 rounded-lg border border-border object-cover" src={imagePath(item.image)} alt={item.imageAlt ?? ''} loading="lazy" />}
+        {item.audio && <audio controls preload="none" src={audioPath(item.audio)}></audio>}
+        {item.prompt && <span class="min-w-0 text-base leading-7">{item.prompt}</span>}
+      </div>
+      <select class="ex-field w-full" data-answer={item.answer} aria-label={`${answerLabel} ${index + 1}`}>
+        <option value="">Elige…</option>
+        {choices.map((choice) => <option value={choice}>{choice}</option>)}
+      </select>
+    </li>)}
+  </ol>
+</Exercise>

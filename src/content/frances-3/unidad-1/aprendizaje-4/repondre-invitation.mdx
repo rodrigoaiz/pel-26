@@ -1,0 +1,110 @@
+---
+course: frances-3
+title: "Répondre à une invitation | Responder a una invitación"
+subtitle: Acepto, rechazo o reprogramo una invitación mediante oraciones sencillas.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-4
+  title: "J'accepte, je refuse ou je reprogramme une invitation - Acepto, rechazo o reprogramo una invitación"
+  order: 4
+screenOrder: 1
+status: current
+kind: review
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import Matching from '@/components/exercise/Matching.astro';
+import MultipleChoice from '@/components/exercise/MultipleChoice.astro';
+
+<LessonSection phase="Formules" title="Accepter, refuser, reprogrammer" intro="Para responder puedes empezar agradeciendo la invitación. Estas expresiones te serán útiles." fullWidth>
+
+<Accordion id="f3-u1a4-accepter" title="Formules pour accepter / remercier | Fórmulas para aceptar / agradecer" open>
+  <ul>
+    <li>Avec plaisir !</li>
+    <li>Je te / vous félicite.</li>
+    <li>Oui, merci, c'est gentil.</li>
+    <li>D'accord.</li>
+    <li>Bonne idée !</li>
+    <li>Oui, je veux bien.</li>
+    <li>Pourquoi pas ? C'est une bonne idée.</li>
+    <li>Ça me dit bien de… (dîner, sortir, venir, etc.)</li>
+  </ul>
+</Accordion>
+<Accordion id="f3-u1a4-refuser" title="Formules pour refuser | Fórmulas para rechazar">
+  <p>Para rechazar una invitación es recomendable indicar el motivo. También puedes agradecer la invitación y después expresar tu rechazo y tu justificación.</p>
+  <ul>
+    <li>Je suis (vraiment) désolé(e), je ne suis pas libre.</li>
+    <li>Merci, c'est gentil, mais je ne peux pas. Je dois travailler.</li>
+    <li>Je regrette, ce n'est pas possible.</li>
+    <li>Excusez-moi, je ne peux pas. Je suis occupé(e).</li>
+  </ul>
+</Accordion>
+<Accordion id="f3-u1a4-reprogrammer" title="Formules pour reprogrammer | Fórmulas para reprogramar">
+  <p>Si recibes una invitación y tienes otro compromiso, es normal que negocies con tu interlocutor para reprogramarla: primero indicas que en esa fecha no puedes asistir y después propones otra opción.</p>
+  <ul>
+    <li>Samedi je suis déjà pris(e), tu peux dimanche à 18 h ?</li>
+    <li>Vendredi je suis occupée, tu es libre samedi ?</li>
+    <li>Est-ce qu'on peut décaler à un autre jour ?</li>
+    <li>On peut se voir plutôt le vendredi ?</li>
+    <li>Ça te dirait si on remet ça à plus tard ?</li>
+    <li>Est-ce qu'on peut reporter notre sortie à jeudi ?</li>
+    <li>Je suis déjà pris(e) mais tu es libre samedi ?</li>
+    <li>Je suis déjà pris(e) mais vous êtes libres samedi ?</li>
+  </ul>
+</Accordion>
+
+</LessonSection>
+
+<Matching
+  title="La réponse de Lucille | La respuesta de Lucille"
+  instruction="Lis l'invitation suivante et mets en ordre la réponse de Lucille."
+  instructionEs="Lee la invitación de Gilles y ordena la respuesta de Lucille (del 1 al 6)."
+  image="frances-3/unidad-1/fr3u1-invitation-gilles.webp"
+  imageAlt="Invitación de Gilles: «Salut Lucille, je t'invite à fêter mon 10ème anniversaire le dimanche 7 décembre à 16 h. 9 rue Anatole France, Porte de Bagnolet, Île-de-France. Merci de confirmer au 04 09 34 53 89. À bientôt ! Gilles»."
+  options={['1', '2', '3', '4', '5', '6']}
+  answerLabel="Posición de la frase"
+  items={[
+    { prompt: 'Merci pour ton invitation et félicitations !', answer: '2' },
+    { prompt: 'Salut Gilles,', answer: '1' },
+    { prompt: 'Alors, ce sera pour une prochaine fois.', answer: '4' },
+    { prompt: 'Lucille.', answer: '6' },
+    { prompt: 'À bientôt.', answer: '5' },
+    { prompt: 'C’est sympa mais je ne pourrais pas parce que le 7 décembre je pars en week-end avec ma famille.', answer: '3' },
+  ]}
+/>
+
+<Matching
+  title="L'intention des interlocuteurs | La intención de los interlocutores"
+  instruction="Relie les phrases avec l'intention des interlocuteurs."
+  instructionEs="Relaciona las frases con la intención de los interlocutores."
+  options={['Proposer une sortie', "Accepter l'invitation", "Refuser l'invitation", 'Organiser le rendez-vous']}
+  items={[
+    { prompt: 'Tu viens avec nous au musée ?', answer: 'Proposer une sortie' },
+    { prompt: 'Demain matin, je ne peux pas.', answer: "Refuser l'invitation" },
+    { prompt: "C'est où ?", answer: 'Organiser le rendez-vous' },
+    { prompt: 'À quelle heure ?', answer: 'Organiser le rendez-vous' },
+    { prompt: "Ça te dit d'aller au restaurant demain ?", answer: 'Proposer une sortie' },
+    { prompt: "C'est une bonne idée.", answer: "Accepter l'invitation" },
+    { prompt: 'Désolé…', answer: "Refuser l'invitation" },
+    { prompt: "D'accord.", answer: "Accepter l'invitation" },
+  ]}
+/>
+
+<MultipleChoice
+  title="L'anniversaire de Timothée | El cumpleaños de Timothée"
+  instruction="Lis le mail et choisis la réponse qui convient."
+  instructionEs="Lee el correo y elige la respuesta más adecuada."
+  image="frances-3/unidad-1/fr3u1-invitation-anniversaire.webp"
+  imageAlt="Invitación «Mon anniversaire»: Timothée invita a Joséphine a una fiesta por su cumpleaños el viernes 30 de enero en su casa (15 rue Blanche, 75009 Paris). La fiesta empieza a las 18 h 30; habrá pizzas y Amélie preparará el pastel."
+  questions={[
+    { question: 'Timothée organise…', options: ['un repas', 'une fête', 'un mariage'], answer: 1 },
+    { question: 'Il habite à…', options: ['Lyon', 'Paris', 'Nantes'], answer: 1 },
+    { question: "L'invitation, c'est pour fêter l'anniversaire de…", options: ['Amélie', 'Joséphine', 'Timothée'], answer: 2 },
+    { question: 'Où est la fête ?', options: ['Chez Timothée', 'Chez Joséphine', 'Chez Amélie'], answer: 0 },
+    { question: "L'invitation, c'est…", options: ['le matin', "l'après-midi", 'le soir'], answer: 2 },
+  ]}
+/>

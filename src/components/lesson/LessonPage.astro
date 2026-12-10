@@ -26,7 +26,13 @@ const learningLabel = `Aprendizaje ${entry.data.learning.order}`;
 
 <BaseLayout title={`${entry.data.title} · ${course.title}`} description={entry.data.subtitle}>
   <main class="min-h-screen bg-background" data-lesson-root>
-    <LessonHeader coursePath={course.slug} courseName={course.title} screens={navigation.learningScreens} position={navigation.screenPosition} learningLabel={learningLabel} />
+    <LessonHeader coursePath={course.slug} courseName={course.title} screens={navigation.learningScreens} position={navigation.screenPosition}
+      learningLabel={learningLabel}
+      prevHref={navigation.prevLesson?.href}
+      prevLabel={navigation.prevLesson?.title}
+      nextHref={navigation.nextLesson?.href}
+      nextLabel={navigation.nextLesson?.title}
+    />
     <LessonIndex
       currentSlug={navigation.currentSlug}
       currentLearningId={entry.data.learning.id}

@@ -1,0 +1,132 @@
+---
+course: frances-3
+title: "Je pense que… / Je sais que… | Pienso que… / Sé que…"
+subtitle: Intercambio información sobre planes futuros personales y académicos.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-4
+  title: "J'échange des informations sur des projets futurs - Intercambio información oral o escrita sobre planes futuros"
+  order: 4
+screenOrder: 2
+status: current
+kind: review
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import MoodleAction from '@/components/lesson/MoodleAction.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+import Matching from '@/components/exercise/Matching.astro';
+
+<LessonSection phase="Apprends à..." title="Opinión o certeza sobre el futuro" intro="Las expresiones je pense que (yo pienso que) y je sais que (yo sé que) sirven para expresar una opinión o una certeza sobre algo que va a pasar.">
+
+La estructura es: **Je pense que / Je sais que + sujeto + verbo en futur simple**. La palabra **que** une las dos partes de la frase.
+
+<InfoTable headers={['', 'Uso', 'Ejemplos']} rows={[
+  ['Je pense que', 'Una opinión o suposición: algo probable, pero no seguro.', 'Je pense que demain il *pleuvra*. · Je pense que nous *réussirons* l’examen.'],
+  ['Je sais que', 'Una certeza: un hecho seguro.', 'Je sais que le cours *commencera* à huit heures. · Je sais que tu *viendras* demain.'],
+]} />
+
+<StudyTip>
+  Compara: <em>Je pense que ce film sera intéressant</em> (es solo una opinión) y <em>Je sais que ce film sortira demain</em> (es un hecho seguro).<br />
+  Recuerda: futur simple = infinitivo + <strong>-ai, -as, -a, -ons, -ez, -ont</strong> (je parlerai, tu parleras, il parlera…).
+</StudyTip>
+
+</LessonSection>
+
+<FillBlanks
+  title="Conjugue au futur simple | Conjuga en futuro simple"
+  instruction="Lis les phrases et écris la conjugaison du verbe qu'on te demande. N'oublie pas de bien lire le verbe qu'il faut conjuguer."
+  instructionEs="Lee las frases y escribe la conjugación del verbo que se pide."
+  text={`Je pense que demain il *fera* (faire) beau.
+Je sais que le train *partira* (partir) à 18 h.
+Je pense que nous *réussirons* (réussir) l'examen.
+Je sais que ce week-end, j'*irai* (aller) au centre commercial avec ma famille.`}
+/>
+
+<Matching
+  title="Complète la phrase | Completa la frase"
+  instruction="Complète avec le verbe conjugué au futur simple pour former la phrase correcte."
+  instructionEs="Elige el verbo en futuro simple que completa cada frase."
+  items={[
+    { prompt: 'Je pense que tu ______ (aimer) ce jeu.', answer: 'aimeras' },
+    { prompt: 'Je sais que le professeur ______ (expliquer) la leçon.', answer: 'expliquera' },
+    { prompt: 'Je pense que nous ______ (avoir) cours demain.', answer: 'aurons' },
+    { prompt: 'Je sais que mes parents ______ (venir) ce week-end.', answer: 'viendront' },
+  ]}
+/>
+
+<Matching
+  title="Je pense que ou je sais que ? | ¿Je pense que o je sais que?"
+  instruction="Choisis s'il faut mettre « je pense que » ou « je sais que » dans les phrases."
+  instructionEs="Elige si hay que poner «je pense que» o «je sais que» en cada frase."
+  options={['Je pense que', 'Je sais que']}
+  items={[
+    { prompt: '______ le film commencera à 20 h. Le porte-affiche indique l’horaire.', answer: 'Je sais que' },
+    { prompt: '______ demain il pleuvra. Je ne suis pas sûr.', answer: 'Je pense que' },
+    { prompt: '______ nous finirons le projet vendredi. Le professeur demande cette date.', answer: 'Je sais que' },
+    { prompt: "______ l'école sera fermée pendant les vacances d'été.", answer: 'Je sais que' },
+  ]}
+/>
+
+<LessonSection phase="Produis" title="Je m'enregistre | Me grabo" intro="Completa las frases con el verbo y el tiempo indicados entre paréntesis y grábate leyéndolas. Cuida tu pronunciación.">
+
+1. Je pense que demain je ______ (étudier – futur proche) chez moi.
+2. Pendant les vacances d'été, je sais que je ______ (aller à la plage – futur proche).
+3. Quand je serai grand·e, je pense que je ______ (être – futur simple) un·e bon·ne professionnel·le.
+4. Je sais que dans le cours de français, je ______ (apprendre – futur simple) beaucoup.
+
+</LessonSection>
+
+<MoodleAction
+  activityKey="f3u2-enregistrement"
+  title="Mes phrases au futur | Mis frases en futuro"
+  description="Sube tu grabación en formato .mp3 o .wma. Puedes subirla a Drive y compartir el enlace, o usar Vocaroo."
+  buttonLabel="Subir mi grabación"
+/>
+
+<LessonSection fullWidth>
+
+<Accordion id="f3-u2-rubrica-frases" title="Rúbrica: mis frases en futuro">
+  <InfoTable headers={['El alumnado…', 'Peut améliorer', 'Bien', 'Très bien']} rows={[
+    ['Respeta la consigna y conjuga los verbos en los tiempos que se le pidieron.', '', '', ''],
+    ['Tiene buena dicción.', '', '', ''],
+  ]} />
+</Accordion>
+
+</LessonSection>
+
+<LessonSection phase="Évaluation" title="Qu'est-ce que tu penses que tu feras à l'avenir ?" intro="Para la evaluación de esta unidad comparte tus planes a futuro, a corto o largo plazo: cuando estés en la universidad y cuando seas profesionista. Graba tu presentación (.mp3 o .wma); puedes subirla a Drive y compartir el enlace, o usar Vocaroo.">
+
+- Avant de commencer, présente-toi : ton prénom, ton âge et ton semestre au CCH. Puis pose la question : « Qu'est-ce que je pense que je ferai à l'avenir ? »
+- Après ta présentation, parle des activités que tu vas faire le week-end prochain. Utilise le **futur proche**.
+- Finalement, parle de tes projets à l'université et de tes activités comme professionnel·le. Utilise le **futur simple**.
+- Fais attention à la prononciation.
+
+</LessonSection>
+
+<MoodleAction
+  activityKey="f3u2-evaluation"
+  title="Évaluation de l'unité 2 | Evaluación de la unidad 2"
+  description="Sube la grabación con tus planes a futuro. Tu asesor o asesora la evaluará con la rúbrica."
+  buttonLabel="Subir mi evaluación"
+/>
+
+<LessonSection fullWidth>
+
+<Accordion id="f3-u2-rubrica-evaluacion" title="Rúbrica de evaluación de la unidad 2">
+  <InfoTable headers={['El alumnado…', 'Peut améliorer', 'Bien', 'Très bien']} rows={[
+    ['Integra en su presentación su nombre, su edad y el semestre que cursa en el CCH.', '', '', ''],
+    ['Expresa acciones que realizará el fin de semana con el futur proche.', '', '', ''],
+    ['Expresa acciones que realizará a largo plazo con el futur simple.', '', '', ''],
+    ['Usa adecuadamente el vocabulario de profesiones y estructuras como je pense que o je sais que.', '', '', ''],
+    ['Tiene buena pronunciación y dicción.', '', '', ''],
+  ]} />
+</Accordion>
+
+</LessonSection>

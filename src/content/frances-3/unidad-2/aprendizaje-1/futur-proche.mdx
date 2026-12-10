@@ -1,0 +1,64 @@
+---
+course: frances-3
+title: "Futur simple ou futur proche ? | ¿Futuro simple o futuro próximo?"
+subtitle: Comprendo y expreso acciones futuras mediante oraciones sencillas.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-1
+  title: "Je comprends et j'exprime des actions futures avec des phrases simples - Comprendo y expreso acciones futuras mediante oraciones sencillas"
+  order: 1
+screenOrder: 2
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Apprends à..." title="Dos maneras de hablar del futuro" intro="En francés, como en español, hay dos formas de conjugar los verbos en futuro: el futur simple y el futur proche.">
+
+- El **futur simple** sirve para predecir eventos lejanos en el tiempo y se usa más por escrito.
+- El **futur proche** se usa para acciones más inmediatas y seguras; su uso es más oral e informal.
+
+El futur proche se forma con el verbo **aller** en presente más el verbo principal en **infinitivo**:
+
+<InfoTable headers={['Infinitif', 'Exemple']} rows={[['Dîner', 'Ce soir je *vais dîner* chez Joanne.'], ['Apprendre', 'Nous *allons apprendre* le français bientôt.'], ['Faire', 'Le week-end vous *allez faire* de l’exercice ?']]} />
+
+<StudyTip>En francés los dos verbos van juntos, sin nada en medio: no lleva la preposición «a» que usamos en español («voy <strong>a</strong> cenar»).</StudyTip>
+
+Recuerda que **aller** es un verbo irregular:
+
+<InfoTable caption="Aller (présent)" size="narrow" rows={[['Je', '*vais*'], ['Tu', '*vas*'], ['Il / Elle / On', '*va*'], ['Nous', '*allons*'], ['Vous', '*allez*'], ['Ils / Elles', '*vont*']]} />
+
+</LessonSection>
+
+<FillBlanks
+  title="Le verbe aller | El verbo aller"
+  instruction="Choisis la forme correcte du verbe aller pour faire des phrases au futur proche."
+  instructionEs="Elige la forma correcta del verbo aller para hacer oraciones en futur proche."
+  mode="choose"
+  text={`Le mois prochain, ma famille et moi, nous *allons* voyager en Espagne.
+Laura *va* être contente avec ce cadeau !
+Tu *vas* venir manger avec nous cet après-midi ?
+Mes parents *vont* sortir ce soir, on peut regarder des films d'horreur !
+Je n'ai pas fait le devoir, je *vais* avoir une mauvaise note en maths !
+Vous *allez* partir pour l'Angleterre pendant les vacances ? Nous aussi !`}
+/>
+
+<FillBlanks
+  title="Au futur proche | En futuro próximo"
+  instruction="Choisis les verbes corrects et conjugue-les au futur proche pour compléter les phrases."
+  instructionEs="Elige los verbos correctos y conjúgalos en futur proche para completar las oraciones."
+  bank={['pouvoir', 'aller', 'prendre', 'organiser', 'être', 'acheter']}
+  text={`Demain matin, nous *allons prendre* le petit déjeuner dans un restaurant.
+Si tu *vas aller* à la forêt, fais très attention !
+Qu'est-ce que vous avez décidé ? Vous *allez acheter* vos billets pour le concert ou pas ?
+Mila et Justine ne viennent pas chez nous, elles *vont aller* à la fête d'Alice.
+Dans 3 mois, je *vais aller* en vacances et je *vais pouvoir* voyager enfin !
+Mon frère *va organiser* une fête surprise pour sa copine.`}
+/>

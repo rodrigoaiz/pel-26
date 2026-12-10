@@ -1,0 +1,91 @@
+---
+course: frances-3
+title: "Le futur simple | El futuro simple"
+subtitle: Comprendo y expreso acciones futuras mediante oraciones sencillas.
+unit:
+  id: unidad-2
+  title: "Quand je serai grand·e… - El futuro"
+  order: 2
+learning:
+  id: aprendizaje-1
+  title: "Je comprends et j'exprime des actions futures avec des phrases simples - Comprendo y expreso acciones futuras mediante oraciones sencillas"
+  order: 1
+screenOrder: 1
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import Matching from '@/components/exercise/Matching.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Apprends à..." title="Hablar de lo que harás" intro="En esta lección conocerás el futuro simple (futur simple), con el que podrás comprender y expresar acciones y proyectos a corto, mediano y largo plazo.">
+
+Si quieres hablar de lo que harás en lo personal —salir de viaje, ir a un concierto— o de lo que proyectas en lo académico —qué estudiarás, en qué universidad, si estudiarás en otra ciudad o en otro país—, necesitas el **futur simple**.
+
+Para conjugar la mayoría de los verbos en futur simple parte del **infinitivo** y agrega las terminaciones **-ai, -as, -a, -ons, -ez, -ont**.
+
+<div class="grid gap-x-6 sm:grid-cols-2">
+  <InfoTable caption="Acheter" size="narrow" rows={[["J'", 'acheter*ai*'], ['Tu', 'acheter*as*'], ['Il / Elle / On', 'acheter*a*'], ['Nous', 'acheter*ons*'], ['Vous', 'acheter*ez*'], ['Ils / Elles', 'acheter*ont*']]} />
+  <InfoTable caption="Découvrir" size="narrow" rows={[['Je', 'découvrir*ai*'], ['Tu', 'découvrir*as*'], ['Il / Elle / On', 'découvrir*a*'], ['Nous', 'découvrir*ons*'], ['Vous', 'découvrir*ez*'], ['Ils / Elles', 'découvrir*ont*']]} />
+</div>
+
+</LessonSection>
+
+<Matching
+  title="Vacances en famille | Vacaciones en familia"
+  instruction="Lis le texte « Vacances en famille » et mets les verbes au futur à côté de leur forme à l'infinitif."
+  instructionEs="Lee el texto «Vacances en famille» y pon los verbos en futuro al lado de su forma en infinitivo."
+  reference="Pour les prochaines vacances, ma famille et moi, nous irons en Turquie. Mon père mangera beaucoup de kebabs, ma mère achètera des produits en cuir. Nous visiterons la basilique Sainte-Sophie et la Mosquée bleue. Je découvrirai la culture locale et j'apprendrai quelques mots en turc. Tu ne pourras pas le croire !"
+  answerLabel="Forma en futuro de"
+  items={[
+    { prompt: 'aller', answer: 'nous irons' },
+    { prompt: 'manger', answer: 'mon père mangera' },
+    { prompt: 'acheter', answer: 'ma mère achètera' },
+    { prompt: 'visiter', answer: 'nous visiterons' },
+    { prompt: 'découvrir', answer: 'je découvrirai' },
+    { prompt: 'apprendre', answer: "j'apprendrai" },
+    { prompt: 'pouvoir', answer: 'tu ne pourras pas' },
+  ]}
+/>
+
+<LessonSection phase="Attention" title="Verbos con cambios">
+
+Algunos verbos no usan la forma del infinitivo, o la usan con variaciones. Los infinitivos que terminan en **-re** pierden la **e** final:
+
+<InfoTable size="narrow" headers={['Infinitif', 'Futur simple']} rows={[['Apprendre', "J'apprendr*ai*"], ['Boire', 'Je boir*ai*']]} />
+
+Los verbos que terminan en **-oir**, así como **aller, venir, être** y **avoir**, son irregulares:
+
+<InfoTable size="narrow" headers={['Infinitif', 'Futur simple']} rows={[['Voir', 'Je *verr*ai'], ['Pouvoir', 'Je *pourr*ai'], ['Aller', "J'*ir*ai"], ['Venir', 'Je *viendr*ai'], ['Être', 'Je *ser*ai'], ['Avoir', "J'*aur*ai"]]} />
+
+<StudyTip>Ahora que conoces las conjugaciones en futur simple, practica con los siguientes ejercicios.</StudyTip>
+
+</LessonSection>
+
+<FillBlanks
+  title="Les terminaisons | Las terminaciones"
+  instruction="Mets la terminaison correcte pour chaque verbe."
+  instructionEs="Escribe la terminación correcta de cada verbo."
+  bank={['-ai', '-as', '-a', '-ons', '-ez', '-ont']}
+  text={`Soren et Marc ne fer*ont* pas d'études en sciences.
+J'inviter*ai* Demian, mais il ne voudr*a* pas venir.
+Lucie ne va pas bien. Tu parler*as* avec elle ?
+S'il continue à menacer les autres, il faudr*a* appeler la police.
+Vous viendr*ez* au Mexique ? Nous pourr*ons* sortir ensemble !`}
+/>
+
+<FillBlanks
+  title="Conjugue au futur simple | Conjuga en futuro simple"
+  instruction="Conjugue les verbes entre parenthèses au futur simple."
+  instructionEs="Elige la forma en futuro simple del verbo entre paréntesis."
+  mode="choose"
+  text={`Les prochaines vacances, Megan *ira* (aller) en Grèce.
+Tu n'étudies pas ? Tu ne *sauras* (savoir) pas les réponses du test !
+Nous ne *travaillerons* (travailler) pas. Nous *serons* (être) des éternels étudiants.
+Vous *partirez* (partir) quand pour la France ?
+David est très sympa. Il se *fera* (faire) plein d'amis à l'université.
+J'*aurai* (avoir) plein de difficultés, mais je *ferai* (faire) de mon mieux.`}
+/>

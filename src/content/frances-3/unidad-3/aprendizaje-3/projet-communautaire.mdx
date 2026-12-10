@@ -1,0 +1,135 @@
+---
+course: frances-3
+title: "Mon projet communautaire | Mi proyecto comunitario"
+subtitle: Elaboro un proyecto que impacte positivamente a mi comunidad.
+unit:
+  id: unidad-3
+  title: "Agissons ! - Nuestro porvenir"
+  order: 3
+learning:
+  id: aprendizaje-3
+  title: "Mon projet communautaire - Mi proyecto comunitario"
+  order: 3
+screenOrder: 1
+status: current
+kind: production
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import LessonVideo from '@/components/lesson/LessonVideo.astro';
+import InfoTable from '@/components/lesson/InfoTable.astro';
+import MoodleAction from '@/components/lesson/MoodleAction.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import MultipleChoice from '@/components/exercise/MultipleChoice.astro';
+import Crossword from '@/components/exercise/Crossword.astro';
+import FillBlanks from '@/components/exercise/FillBlanks.astro';
+
+<LessonSection phase="Regarde" title="Un projet dans mon lycée" intro="La última parte de la unidad está dedicada a que elabores un proyecto que impacte positivamente a tu comunidad. Para hacerlo recuperarás todos los temas de esta unidad.">
+  <LessonVideo url="https://www.youtube.com/watch?v=bzByAYObhvw" title="Le projet Erasmus « Save the Earth » du Lycée Condorcet de Saint-Quentin" description="Chaîne MATÉLÉ. (2022, 6 de mayo). Le projet Erasmus «Save the Earth» du Lycée Condorcet de Saint-Quentin [Video]. YouTube." />
+</LessonSection>
+
+<MultipleChoice
+  title="Le projet Erasmus « Save the Earth »"
+  instruction="Regarde la vidéo et réponds aux questions."
+  instructionEs="Mira el video y responde las preguntas en el minuto indicado."
+  questions={[
+    { time: '0:12', question: 'Le projet se passe au :', options: ['Erasmus', 'Lycée Condorcet'], answer: 1 },
+    { time: '0:23', question: 'Quelle est la durée du projet et combien de pays y participent ?', options: ['Deux ans, 5 pays.', 'Trois ans, 6 pays.', 'Trois ans, 5 pays.'] },
+    { time: '0:33', question: 'Cinq étudiants et deux ou trois professeurs travaillent dans chaque pays :', options: ['Une semaine.', 'Deux semaines.', 'Trois semaines.'] },
+    { time: '0:52', question: "Dans chaque pays, les étudiants font un projet pour créer l'école idéale au niveau ______, ils ont des ______ et ils communiquent en ______ :", options: ["D'énergie, visites culturelles, anglais.", 'De développement, des visites, en français.', "D'énergie et développement durable, visites culturelles, anglais."] },
+    { time: '2:12', question: 'Pendant la visite des délégations étrangères en France, les étudiants vont travailler sur :', options: ["L'eau", 'La mer', 'La pollution'] },
+    { time: '2:23', question: "L'objectif du programme Erasmus est de :", options: ["Travailler à l'étranger.", "Se former avec des étudiants d'autres pays.", "Visiter l'Europe."] },
+  ]}
+/>
+
+<Crossword
+  title="Projet Erasmus Save the Earth"
+  instruction="Lis les définitions et écris le mot correspondant."
+  instructionEs="Lee las pistas y escribe la palabra que corresponde."
+  clues={[
+    { clue: "C'est un modèle de développement qui cherche à répondre aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs. Il se base sur trois piliers : l'économie, le social et l'environnement. (Développement…)", answer: 'durable' },
+    { clue: "C'est une maison pour des oiseaux.", answer: 'nichoir' },
+    { clue: "C'est un récipient pour donner de l'aliment aux animaux.", answer: 'mangeoire' },
+    { clue: 'Lieu où on peut cultiver des légumes pour manger.', answer: 'potager' },
+    { clue: 'Espace dédié à planter des arbres fruitiers.', answer: 'verger' },
+    { clue: "Action d'enlever la saleté d'un lieu ou d'un objet.", answer: 'nettoyer' },
+  ]}
+/>
+
+<LessonSection phase="Apprends à..." title="Les éléments d'un projet" intro="Como viste en el video, los elementos básicos de un proyecto son:">
+
+- **Un titre** (un título)
+- **Un objectif** (un objetivo)
+- **Les participants** (las personas participantes)
+- **La date** (la fecha)
+- **Le lieu** (el lugar)
+- **Une justification** (una justificación)
+- **Le développement** (el desarrollo)
+
+Para incluir cada elemento usa el vocabulario y las estructuras de esta unidad y de la unidad 2: el futur proche y el futur simple, la expresión de la causa, los adverbios de intensidad y la expresión de la opinión.
+
+</LessonSection>
+
+<LessonSection phase="Lis" title="Sauver les espaces verts du CCH !" intro="Lee este proyecto y después completa las frases.">
+
+<InfoTable rows={[
+  ['Titre', 'Sauver les espaces verts du CCH !'],
+  ['Objectif', 'Planter des arbres.'],
+  ['Participants', 'La classe 304.'],
+  ['Quand', 'Le 17 février et le 3 mars.'],
+  ['Où', 'Les espaces verts à côté de la bibliothèque du CCH.'],
+  ['Justification', "Planter des arbres est important parce qu'ils améliorent la qualité de l'air. Grâce à ce projet, il y aura beaucoup d'arbres à côté de la bibliothèque. Nous pensons que cette action sera vraiment importante pour notre communauté parce que nous avons besoin de plus d'espaces verts. Nous pouvons choisir des espèces endémiques de la région de la Vallée de Mexico."],
+  ['Développement', "Le 17 février, le matin, nous allons préparer les outils pour planter les arbres, derrière la bibliothèque. À 11 h, nous allons organiser des équipes pour planter les arbres et, à midi, les autorités du CCH vont visiter les nouveaux espaces verts de la bibliothèque. Après, le 3 mars, les biologistes du Jardin botanique de l'UNAM organiseront des ateliers pour apprendre à prendre soin des arbres. Finalement, nous ferons un pique-nique."],
+]} />
+
+</LessonSection>
+
+<FillBlanks
+  title="Le projet de la classe 304 | El proyecto del grupo 304"
+  instruction="Complète les phrases."
+  instructionEs="Completa las frases sobre el proyecto."
+  mode="choose"
+  text={`Ce projet est fait par des étudiants de *troisième* semestre.
+Les étudiants pensent que leur lycée a *peu d'* espaces verts.
+Ils vont *reboiser* les espaces verts près de la bibliothèque.
+Le projet est divisé en *deux* étapes.
+La première étape du projet consiste à *planter les arbres*.
+La deuxième étape sera dédiée à *apprendre* comment *prendre soin* des arbres.
+La communauté *peut* choisir des espèces endémiques de la région.
+*Nous pensons* que cette action est importante pour la communauté scolaire.`}
+/>
+
+<LessonSection phase="Évaluation" title="Mon plan d'action | Mi plan de acción" intro="Para la evaluación de esta unidad elabora un plan de acciones para solucionar algún problema de tu plantel y tener un impacto positivo en él. Escríbelo con todo lo que aprendiste y después grábate presentándolo (.mp3 o .wma); puedes subirlo a Drive y compartir el enlace, o usar Vocaroo.">
+
+- Utilise le futur.
+- Exprime des actions.
+- Donne ton opinion.
+- Établis des relations de cause et d'intensité.
+- Donne au plan un titre, une justification et un objectif.
+- Divise le plan en deux ou trois parties ou actions.
+- Utilise le vocabulaire que tu as appris (lutte contre le harcèlement, crises de l'environnement).
+- Essaie de donner des informations sur la problématique.
+- Fais attention à la prononciation.
+
+</LessonSection>
+
+<MoodleAction
+  activityKey="f3u3-evaluation"
+  title="Évaluation de l'unité 3 | Evaluación de la unidad 3"
+  description="Sube la grabación de tu plan de acción. Tu asesor o asesora la evaluará con la rúbrica."
+  buttonLabel="Subir mi evaluación"
+/>
+
+<LessonSection fullWidth>
+
+<Accordion id="f3-u3-rubrica" title="Rúbrica de evaluación de la unidad 3">
+  <InfoTable headers={['El alumnado…', 'Peut améliorer', 'Bien', 'Très bien']} rows={[
+    ['Expresa acciones que realizará a corto y largo plazo. Formula correctamente planes.', '', '', ''],
+    ['Relaciona de manera causal dos ideas.', '', '', ''],
+    ['Expresa su opinión sobre la importancia o gravedad de alguna problemática.', '', '', ''],
+    ['Emplea el léxico pertinente a la situación.', '', '', ''],
+    ['Lee en voz alta textos breves con algunos errores que no impiden la comprensión del mensaje.', '', '', ''],
+  ]} />
+</Accordion>
+
+</LessonSection>

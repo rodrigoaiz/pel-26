@@ -1,0 +1,98 @@
+---
+course: frances-3
+title: "Formuler une invitation | Formular una invitación"
+subtitle: Identifico las estructuras para hacer una invitación.
+unit:
+  id: unidad-1
+  title: "Ça te dit de… ? - La invitación"
+  order: 1
+learning:
+  id: aprendizaje-2
+  title: "J'identifie les structures pour formuler, accepter ou refuser une invitation - Identifico las estructuras para hacer, aceptar o rechazar una invitación"
+  order: 2
+screenOrder: 1
+status: current
+kind: practice
+---
+
+import LessonSection from '@/components/lesson/LessonSection.astro';
+import StudyTip from '@/components/lesson/StudyTip.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import Matching from '@/components/exercise/Matching.astro';
+
+<LessonSection phase="Apprends à..." title="¡Es hora de ensamblar las partes!" intro="Al proponer una salida es necesario incluir datos como ¿cuándo?, ¿dónde? y ¿a qué hora?, entre otros.">
+
+<StudyTip>
+  Apóyate en las listas de vocabulario elaboradas por Cipactli Nava Mota Dávila: <a href="https://canva.link/2zpwhlo9clegvtj" target="_blank" rel="noopener">lista 1</a> y <a href="https://canva.link/rak0el5iqj41b32" target="_blank" rel="noopener">lista 2</a>.
+</StudyTip>
+
+A continuación te proponemos algunos ejercicios para repasar los elementos indispensables de una invitación.
+
+</LessonSection>
+
+<Matching
+  title="La lettre d'Enzo | La carta de Enzo"
+  instruction="Lis la lettre et associe les éléments de l'invitation."
+  instructionEs="Lee la carta y relaciona los elementos básicos de la invitación con el cuerpo de la carta."
+  reference={`Salut Cloe !
+
+Je fais une grande fête pour mon anniversaire samedi prochain à 20 h. On va manger du repas vegan, danser et faire du karaoké toute la nuit. Bien sûr tu peux dormir à la maison. Est-ce que tu es libre ?
+J'attends ta réponse.
+
+Enzo`}
+  items={[
+    { prompt: '« Salut Cloe ! »', answer: 'Destinataire' },
+    { prompt: '« samedi prochain à 20 h »', answer: "Date de l'invitation" },
+    { prompt: '« Enzo »', answer: 'Émetteur' },
+  ]}
+/>
+
+<LessonSection phase="Formules" title="Pour inviter | Para invitar" fullWidth>
+
+<Accordion id="f3-formules-inviter" title="Formules pour inviter | Fórmulas para invitar" open>
+  <ul>
+    <li>Tu viens avec moi / chez moi / au cinéma… ?</li>
+    <li>Tu peux venir avec moi au concert ?</li>
+    <li>Ça te dit d'aller au théâtre ?</li>
+    <li>Ça t'intéresse (de venir) chez moi ?</li>
+    <li>Tu as envie de faire une promenade ?</li>
+    <li>On peut manger ensemble au restaurant si tu veux ?</li>
+  </ul>
+</Accordion>
+
+</LessonSection>
+
+<Matching
+  title="Mets en ordre l'invitation | Organiza la invitación"
+  instruction="Place les numéros de 1 à 5 pour mettre en ordre l'invitation."
+  instructionEs="Coloca los números del uno al cinco para ordenar la invitación."
+  options={['1', '2', '3', '4', '5']}
+  answerLabel="Posición de la frase"
+  items={[
+    { prompt: 'Bisou.', answer: '4' },
+    { prompt: 'Je t’invite à la maison pour regarder le film « Ratatouille ».', answer: '2' },
+    { prompt: 'Salut Enzo.', answer: '1' },
+    { prompt: 'Valérie.', answer: '5' },
+    { prompt: 'Viens vendredi à 18 h.', answer: '3' },
+  ]}
+/>
+
+<Matching
+  title="Des phrases de sens proche | Frases con sentido semejante"
+  instruction="Associe les phrases de sens proche."
+  instructionEs="Asocia las frases con un sentido semejante."
+  options={[
+    'Tu veux aller boire un verre ?',
+    'On se retrouve pour aller jouer avec les copains ?',
+    'Ça te dirait de venir avec moi au concert ?',
+    'Ça te dit d’aller au cinéma ce soir ?',
+    'Vous voulez m’accompagner au restaurant pour fêter mon anniversaire ?',
+  ]}
+  items={[
+    { prompt: 'Je vais au cinéma ce soir, tu veux venir avec moi ?', answer: 'Ça te dit d’aller au cinéma ce soir ?' },
+    { prompt: 'C’est mon anniversaire, je vous invite dans un restaurant !', answer: 'Vous voulez m’accompagner au restaurant pour fêter mon anniversaire ?' },
+    { prompt: 'Il fait beau, tu as envie d’aller boire un verre chez Jacques ?', answer: 'Tu veux aller boire un verre ?' },
+    { prompt: 'J’ai des places pour l’Ensemble royal de Paris, ça t’intéresse ?', answer: 'Ça te dirait de venir avec moi au concert ?' },
+    { prompt: 'Vendredi soir, je retrouve des copains pour jouer au volley dans le parc. Tu veux venir ?', answer: 'On se retrouve pour aller jouer avec les copains ?' },
+  ]}
+/>
